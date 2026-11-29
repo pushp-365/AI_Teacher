@@ -1,0 +1,42 @@
+Quiz: Zero-shot vs Few-shot Prompting: Mastering Context in AI (Intermediate)
+================================================================
+
+1. Which statement best describes the primary difference between zero‑shot and few‑shot prompting?
+   A) Zero‑shot uses no examples, relying solely on the prompt text; few‑shot includes a few labeled examples.
+   B) Zero‑shot includes a few examples, while few‑shot relies only on the prompt.
+   C) Both use examples, but zero‑shot uses more examples.
+   D) Zero‑shot and few‑shot are identical except for the length of the prompt.
+   Correct Answer: A) Zero‑shot uses no examples, relying solely on the prompt text; few‑shot includes a few labeled examples.
+   Explanation: Zero‑shot relies only on the prompt; few‑shot adds example pairs to provide context. The other options misstate the relationship.
+
+2. What is a key design principle for crafting an effective zero‑shot prompt?
+   A) Include a long narrative to engage the model.
+   B) Use concise, explicit instructions and leverage the model’s prior knowledge.
+   C) Insert random unrelated facts to test robustness.
+   D) Provide multiple choice options within the prompt.
+   Correct Answer: B) Use concise, explicit instructions and leverage the model’s prior knowledge.
+   Explanation: Zero‑shot prompts should be clear and concise, tapping the model’s pre‑trained knowledge. Lengthy narratives or unrelated facts distract; multiple choice is not part of the prompt design.
+
+3. When building a few‑shot prompt, which of the following is most important?
+   A) Choosing examples that are as diverse as possible, even if they are unrelated.
+   B) Using examples that are identical to the test case to avoid ambiguity.
+   C) Formatting each example with a clear input–output pair and separating them with a delimiter.
+   D) Including as many examples as possible, regardless of length.
+   Correct Answer: C) Formatting each example with a clear input–output pair and separating them with a delimiter.
+   Explanation: Effective few‑shot prompts use clear, well‑formatted input–output pairs and delimiters to signal structure. Diversity is helpful but not as critical as clarity; identical examples or excessive length can hurt.
+
+4. Which of the following is a common pitfall when using few‑shot prompting?
+   A) Over‑fitting the model to the specific examples.
+   B) Providing too few tokens in the prompt.
+   C) Using a single example instead of multiple.
+   D) Avoiding any formatting in the prompt.
+   Correct Answer: A) Over‑fitting the model to the specific examples.
+   Explanation: Few‑shot prompts can over‑fit to the provided examples, limiting generalization. Token limits, single examples, and lack of formatting are less critical pitfalls.
+
+5. When should you consider switching from zero‑shot to few‑shot prompting?
+   A) When the task is trivial and the model already performs well.
+   B) When the model’s zero‑shot performance is consistently below the desired threshold.
+   C) When you want to reduce the prompt length.
+   D) When the model refuses to answer any prompt.
+   Correct Answer: B) When the model’s zero‑shot performance is consistently below the desired threshold.
+   Explanation: If zero‑shot results are unsatisfactory, adding examples (few‑shot) can improve performance. The other options do not justify a strategy change.

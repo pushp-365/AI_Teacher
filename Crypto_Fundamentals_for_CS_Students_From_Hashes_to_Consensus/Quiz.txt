@@ -1,0 +1,42 @@
+Quiz: Crypto Fundamentals for CS Students: From Hashes to Consensus (University)
+================================================================
+
+1. Which property of a cryptographic hash function is most critical for ensuring that a blockchain block cannot be altered after it is added to the chain?
+   A) Deterministic output
+   B) Collision resistance
+   C) Preimage resistance
+   D) All of the above
+   Correct Answer: B) Collision resistance
+   Explanation: Collision resistance guarantees that two different inputs cannot produce the same hash, preventing tampering; deterministic output and preimage resistance are also important but collision resistance is the key property for immutability.
+
+2. In the context of blockchain, which statement best distinguishes symmetric encryption from asymmetric encryption?
+   A) Symmetric encryption uses a single key for both encryption and decryption, whereas asymmetric encryption uses a key pair.
+   B) Symmetric encryption uses a key pair, whereas asymmetric encryption uses a single key.
+   C) Asymmetric encryption uses a single key for both encryption and decryption.
+   D) Symmetric encryption uses a key pair and asymmetric encryption uses a key pair.
+   Correct Answer: A) Symmetric encryption uses a single key for both encryption and decryption, whereas asymmetric encryption uses a key pair.
+   Explanation: Symmetric encryption relies on one shared secret key; asymmetric encryption relies on a public/private key pair, which is essential for public‑key cryptography in blockchains.
+
+3. What is the primary role of a digital signature in a blockchain transaction?
+   A) Encrypting the transaction data so only the recipient can read it.
+   B) Signing the transaction hash with the sender’s private key so anyone can verify it with the sender’s public key.
+   C) Encrypting the transaction with the recipient’s public key so only the recipient can decrypt it.
+   D) Signing the transaction with the recipient’s private key so the sender can verify it.
+   Correct Answer: B) Signing the transaction hash with the sender’s private key so anyone can verify it with the sender’s public key.
+   Explanation: A digital signature signs the transaction hash with the sender’s private key; verifiers use the sender’s public key to confirm authenticity. Encryption is unrelated to signature.
+
+4. Which trade‑off best describes the difference between Proof of Work (PoW) and Proof of Stake (PoS) consensus mechanisms?
+   A) PoW consumes less energy but is less secure than PoS.
+   B) PoS consumes more energy but is more secure than PoW.
+   C) PoW consumes more energy but offers stronger security against double‑spending.
+   D) PoS consumes less energy but is vulnerable to stake centralization.
+   Correct Answer: C) PoW consumes more energy but offers stronger security against double‑spending.
+   Explanation: PoW requires massive computational work, consuming energy, but provides robust security; PoS uses stake, consuming less energy but can suffer from centralization.
+
+5. Which set of components is essential for a distributed ledger to mitigate the Byzantine Generals’ Problem?
+   A) Nodes, blocks, hash, consensus algorithm; they ensure all nodes agree on the state.
+   B) Nodes, encryption, signature, ledger; they prevent tampering.
+   C) Blocks, miners, PoW, ledger; they prevent double‑spending.
+   D) Nodes, smart contracts, oracles, ledger; they prevent external manipulation.
+   Correct Answer: A) Nodes, blocks, hash, consensus algorithm; they ensure all nodes agree on the state.
+   Explanation: A distributed ledger relies on nodes, blocks, cryptographic hashes, and a consensus algorithm to reach agreement and prevent Byzantine failures; the other options miss key elements.

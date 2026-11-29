@@ -1,0 +1,42 @@
+Quiz: Cryptography in 20 Minutes: Securing the Digital World (Beginner)
+================================================================
+
+1. Which analogy best describes the difference between encryption and hashing?
+   A) Encryption is like sending a letter in a sealed envelope; hashing is like taking a photo of the letter.
+   B) Encryption is like taking a photo; hashing is like sending a letter.
+   C) Encryption is like a fingerprint; hashing is like a sealed envelope.
+   D) Encryption is like storing a password; hashing is like sending a letter.
+   Correct Answer: A) Encryption is like sending a letter in a sealed envelope; hashing is like taking a photo of the letter.
+   Explanation: Encryption transforms data so only the intended recipient can read it, while hashing creates a fixed‑size fingerprint that cannot be reversed.
+
+2. Which scenario best illustrates symmetric‑key cryptography?
+   A) Alice and Bob share a secret key to encrypt and decrypt messages.
+   B) Alice signs a message with her private key and Bob verifies it with her public key.
+   C) Alice encrypts a message with Bob’s public key and Bob decrypts it with his private key.
+   D) Alice uses a different random key for each message.
+   Correct Answer: A) Alice and Bob share a secret key to encrypt and decrypt messages.
+   Explanation: Symmetric cryptography uses the same key for both encryption and decryption; the other options involve asymmetric or random keys.
+
+3. Which protocol is used to secure web traffic over HTTPS?
+   A) AES
+   B) SSL
+   C) SSH
+   D) IPsec
+   Correct Answer: B) SSL
+   Explanation: TLS (formerly SSL) is the protocol that secures HTTP traffic; AES is an encryption algorithm, SSH is for remote login, and IPsec is for VPNs.
+
+4. What does a man‑in‑the‑middle attacker do?
+   A) Intercepts and alters traffic between two parties.
+   B) Brute‑forces a password.
+   C) Steals a private key.
+   D) Performs a denial‑of‑service attack.
+   Correct Answer: A) Intercepts and alters traffic between two parties.
+   Explanation: A MITM attacker sits between the communicating parties and can read or modify the traffic.
+
+5. In a simple communication where Alice and Bob use AES‑128 with a shared key K, what is the primary factor that determines security?
+   A) The secrecy of key K.
+   B) The length of the message.
+   C) The algorithm alone.
+   D) The use of a public key.
+   Correct Answer: A) The secrecy of key K.
+   Explanation: The security of symmetric encryption depends on keeping the shared key secret; message length and algorithm choice are secondary.

@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Teacher — Interactive Lecture Workspace</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <div id="appShell" class="app-shell">
+    <!-- Region 1: Compact Structured Application Header -->
+    <header class="app-header">
+      <div class="header-left">
+        <div class="brand" title="AI Teacher">
+          <svg class="brand-mark" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" />
+            <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" />
+          </svg>
+          <span class="brand-name">AI Teacher</span>
+        </div>
+
+        <span class="header-sep" aria-hidden="true">/</span>
+
+        <select id="projectSelect" class="ui-select lecture-select" aria-label="Select lecture">
+          <option value="">Loading lectures...</option>
+        </select>
+
+        <button id="outlineToggleBtn" class="btn btn-ghost btn-sm" type="button" title="Toggle lecture outline (O)">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+          <span>Outline</span>
+        </button>
+
+        <button id="newLectureBtn" class="btn btn-secondary btn-sm" type="button">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          <span>New lecture</span>
+        </button>
+      </div>
+
+      <div class="header-right">
+        <span id="headerSlideStatus" class="header-meta">0 / 0</span>
+
+        <button id="quizToggleBtn" class="btn btn-ghost btn-sm" type="button">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+          <span>Quiz</span>
+        </button>
+
+        <div class="dropdown-wrap">
+          <button id="exportMenuBtn" class="btn btn-ghost btn-sm" type="button" aria-haspopup="true" aria-expanded="false">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            <span>Export</span>
+            <svg class="icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div id="exportDropdown" class="dropdown-menu hidden" role="menu">
+            <a id="dlPptx" class="dropdown-item disabled" href="#" download role="menuitem">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+              <span>PowerPoint deck (.pptx)</span>
+            </a>
+            <a id="dlScript" class="dropdown-item disabled" href="#" download role="menuitem">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+              <span>Speaker script (.txt)</span>
+            </a>
+            <a id="dlQuiz" class="dropdown-item disabled" href="#" download role="menuitem">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+              <span>Assessment quiz (.txt)</span>
+            </a>
+          </div>
+        </div>
+
+        <button id="themeToggleBtn" class="btn btn-ghost btn-icon" type="button" title="Toggle light/dark theme">
+          <svg id="themeIconSun" class="icon hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+          <svg id="themeIconMoon" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+
+        <button id="fullscreenBtn" class="btn btn-ghost btn-icon" type="button" title="Toggle fullscreen (F)">
+          <svg id="fsEnterIcon" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+          <svg id="fsExitIcon" class="icon hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 14 10 14 10 20"/><polyline points="20 10 14 10 14 4"/><line x1="14" y1="10" x2="21" y2="3"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+        </button>
+      </div>
+
+      <div class="header-progress-track" aria-hidden="true">
+        <div id="progressFill" class="header-progress-fill"></div>
+      </div>
+    </header>
+
+    <!-- Region 2: Collapsible Outline + Editorial Lecture Canvas -->
+    <div class="workspace-body">
+      <aside id="outlineSidebar" class="outline-sidebar hidden" aria-label="Lecture outline">
+        <div class="sidebar-header">
+          <span class="sidebar-title">Lecture Outline</span>
+          <button id="closeOutlineBtn" class="btn btn-ghost btn-icon btn-xs" type="button" title="Close outline">
+            <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          </button>
+        </div>
+        <div id="slideStepper" class="outline-list"></div>
+      </aside>
+
+      <main class="lecture-viewport">
+        <section id="slideStage" class="slide-canvas">
+          <div class="empty-state">
+            <div class="empty-kicker">Interactive Classroom</div>
+            <h1>Start a structured lecture</h1>
+            <p>Generate a multi-slide lesson with synchronized voice narration, or select an existing lecture from the header.</p>
+            <button id="emptyNewBtn" class="btn btn-primary" type="button">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              <span>Create lecture</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- Quiz View (shares exact canvas region) -->
+        <section id="quizPanel" class="quiz-canvas hidden" aria-label="Knowledge Quiz"></section>
+      </main>
+
+      <!-- Animated AI Teacher Character (Bottom-Right Corner of Lecture Canvas) -->
+      <aside id="teacherDock" class="teacher-stage" data-state="idle" data-cue="welcoming">
+        <div id="teacherAvatarWrap" class="teacher-character-wrap" role="button" tabindex="0" title="Prof. Nova — Click to pause or resume">
+          <svg id="teacherSvg" class="teacher-svg" viewBox="0 0 220 240" xmlns="http://www.w3.org/2000/svg" aria-label="Prof. Nova animated teacher">
+            <defs>
+              <linearGradient id="robeGrad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#4f7df3" />
+                <stop offset="100%" stop-color="#2b4eb3" />
+              </linearGradient>
+              <linearGradient id="skinGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#f7d7b8" />
+                <stop offset="100%" stop-color="#eab88a" />
+              </linearGradient>
+              <filter id="softShadow" x="-20%" y="-20%" width="140%" height="140%">
+                <feDropShadow dx="0" dy="6" stdDeviation="5" flood-color="#09090b" flood-opacity="0.32" />
+              </filter>
+            </defs>
+
+            <!-- Subtle Ground Shadow -->
+            <ellipse cx="110" cy="222" rx="54" ry="7" fill="rgba(9, 9, 11, 0.22)" />
+
+            <!-- Character Body -->
+            <g class="char-body" filter="url(#softShadow)">
+              <!-- Left Articulated Pointer Arm -->
+              <g class="arm-left">
+                <path d="M74 152 Q52 146 38 136" stroke="#2b4eb3" stroke-width="17" stroke-linecap="round" fill="none" />
+                <g class="forearm-left">
+                  <path d="M38 136 Q24 128 16 116" stroke="#3b66d9" stroke-width="15" stroke-linecap="round" fill="none" />
+                  <circle cx="15" cy="114" r="8.5" fill="url(#skinGrad)" />
+                  <line x1="15" y1="114" x2="-4" y2="76" stroke="#c98b2c" stroke-width="3.6" stroke-linecap="round" />
+                  <circle class="pointer-tip" cx="-4" cy="76" r="4.2" fill="#e5a93b" />
+                </g>
+              </g>
+
+              <!-- Torso -->
+              <path d="M62 218 C62 162 76 142 110 142 C144 142 158 162 158 218 Z" fill="url(#robeGrad)" />
+              <polygon points="98,144 122,144 110,188" fill="#f4f4f5" />
+              <polygon class="char-tie" points="107,150 113,150 115,178 110,185 105,178" fill="#d99b26" />
+              <path d="M88 144 L106 184 L92 184 L78 152 Z" fill="#09090b" opacity="0.2" />
+              <path d="M132 144 L114 184 L128 184 L142 152 Z" fill="#09090b" opacity="0.2" />
+
+              <!-- Right Articulated Gesture Arm -->
+              <g class="arm-right">
+                <path d="M148 152 Q168 162 174 176" stroke="#3b66d9" stroke-width="17" stroke-linecap="round" fill="none" />
+                <g class="forearm-right">
+                  <path d="M174 176 Q178 190 168 198" stroke="#4f7df3" stroke-width="15" stroke-linecap="round" fill="none" />
+                  <circle cx="166" cy="199" r="8.5" fill="url(#skinGrad)" />
+                </g>
+              </g>
+
+              <!-- Head -->
+              <g class="char-head">
+                <rect x="98" y="124" width="24" height="24" rx="8" fill="#dfb084" />
+                <circle cx="67" cy="92" r="9" fill="#e6b88d" />
+                <circle cx="153" cy="92" r="9" fill="#e6b88d" />
+                <rect x="68" y="42" width="84" height="92" rx="40" fill="url(#skinGrad)" />
+                <path d="M66 80 C64 42 88 28 112 28 C138 28 156 44 154 80 C148 58 134 52 112 52 C90 52 74 58 66 80 Z" fill="#27272a" />
+                <path d="M84 42 Q112 32 136 45" stroke="#3f3f46" stroke-width="3.5" stroke-linecap="round" fill="none" />
+
+                <path class="brow-left" d="M82 73 Q92 68 101 72" stroke="#27272a" stroke-width="3" stroke-linecap="round" fill="none" />
+                <path class="brow-right" d="M119 72 Q128 68 138 73" stroke="#27272a" stroke-width="3" stroke-linecap="round" fill="none" />
+
+                <g class="glasses-group">
+                  <rect x="78" y="77" width="26" height="20" rx="6" fill="rgba(255,255,255,0.16)" stroke="#18181b" stroke-width="2.4" />
+                  <rect x="116" y="77" width="26" height="20" rx="6" fill="rgba(255,255,255,0.16)" stroke="#18181b" stroke-width="2.4" />
+                  <line x1="104" y1="86" x2="116" y2="86" stroke="#18181b" stroke-width="2.4" />
+                </g>
+
+                <g class="eyes-group">
+                  <g class="pupils">
+                    <circle cx="91" cy="87" r="4.1" fill="#18181b" />
+                    <circle cx="129" cy="87" r="4.1" fill="#18181b" />
+                    <circle cx="92.3" cy="85.5" r="1.3" fill="#ffffff" />
+                    <circle cx="130.3" cy="85.5" r="1.3" fill="#ffffff" />
+                  </g>
+                </g>
+
+                <ellipse cx="80" cy="102" rx="5.5" ry="3" fill="#e11d48" opacity="0.22" />
+                <ellipse cx="140" cy="102" rx="5.5" ry="3" fill="#e11d48" opacity="0.22" />
+                <path d="M110 89 L107 101 L113 102" stroke="#cc9366" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+
+                <g class="mouth-group">
+                  <path id="mouthIdle" class="mouth-idle" d="M98 113 Q110 120 122 113" stroke="#881337" stroke-width="3" stroke-linecap="round" fill="none" />
+                  <ellipse id="mouthTalk" class="mouth-talk" cx="110" cy="115" rx="8.5" ry="3.8" fill="#7f1d1d" />
+                </g>
+              </g>
+            </g>
+          </svg>
+          <div class="teacher-nameplate">
+            <span class="teacher-state-dot"></span>
+            <span class="teacher-name">Prof. Nova</span>
+            <span class="nameplate-sep">·</span>
+            <span id="teacherCueLabel" class="teacher-cue">Ready</span>
+            <span class="voice-eq" aria-hidden="true">
+              <span></span><span></span><span></span><span></span>
+            </span>
+          </div>
+        </div>
+      </aside>
+    </div>
+
+    <!-- Region 3: Integrated Subtitles, Playback Bar & Ask Teacher Assistant -->
+    <footer class="bottom-dock">
+      <!-- Collapsible Q&A Drawer -->
+      <div id="qaDrawer" class="qa-drawer hidden" aria-label="Teacher Q&A">
+        <div class="qa-drawer-header">
+          <div class="qa-drawer-title">
+            <span class="status-dot"></span>
+            <span>Questions &amp; Answers</span>
+            <span id="qaContextPill" class="meta-tag">Slide 1</span>
+          </div>
+          <div class="qa-drawer-actions">
+            <button id="resumeFromDrawerBtn" class="btn btn-primary btn-xs hidden" type="button">
+              <svg class="icon-xs" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 3 20 12 6 21 6 3"/></svg>
+              <span>Resume lecture</span>
+            </button>
+            <button id="closeQaBtn" class="btn btn-ghost btn-icon btn-xs" type="button" title="Minimize">
+              <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+            </button>
+          </div>
+        </div>
+        <div id="qaMessages" class="qa-messages"></div>
+        <div id="qaSuggestions" class="qa-suggestions"></div>
+      </div>
+
+      <!-- Lightweight Integrated Caption Strip -->
+      <div id="speechBubble" class="caption-strip hidden">
+        <span id="teacherStatusLabel" class="caption-state">Ready</span>
+        <p id="speechText" class="caption-text"></p>
+        <button id="toggleCaptionBtn" class="btn btn-ghost btn-icon btn-xs" type="button" title="Hide captions">
+          <svg class="icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+
+      <!-- Complete Traversable Lecture Timeline -->
+      <div id="timelineRow" class="timeline-row">
+        <span id="timelineElapsed" class="timeline-clock">0:00</span>
+        <div
+          id="lectureTimeline"
+          class="timeline-track"
+          role="slider"
+          tabindex="0"
+          aria-label="Lecture timeline"
+          aria-valuemin="0"
+          aria-valuemax="100"
+          aria-valuenow="0"
+        >
+          <div id="timelineChapters" class="timeline-chapters"></div>
+          <div id="timelineThumb" class="timeline-thumb"></div>
+          <div id="timelineTooltip" class="timeline-tooltip hidden"></div>
+        </div>
+        <span id="timelineTotal" class="timeline-clock">0:00</span>
+      </div>
+
+      <!-- Unified Media Player & Learning Assistant Bar -->
+      <div class="control-bar">
+        <!-- Left: Structured Educational Media Transport -->
+        <div class="player-controls">
+          <button id="prevSlideBtn" class="btn btn-ghost btn-icon btn-sm" type="button" title="Previous slide (Left arrow)">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+          </button>
+
+          <button id="playPauseBtn" class="btn btn-primary btn-sm play-btn" type="button" title="Start or pause lecture (Space)">
+            <svg id="playIcon" class="icon-sm" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 3 20 12 6 21 6 3"/></svg>
+            <svg id="pauseIcon" class="icon-sm hidden" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>
+            <span id="playPauseLabel">Start</span>
+          </button>
+
+          <button id="nextSlideBtn" class="btn btn-ghost btn-icon btn-sm" type="button" title="Next slide (Right arrow)">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+          </button>
+
+          <span id="slideCounter" class="player-counter">0 / 0</span>
+
+          <div class="player-sep" aria-hidden="true"></div>
+
+          <button id="voiceToggleBtn" class="btn btn-ghost btn-icon btn-sm" type="button" title="Mute or unmute voice">
+            <svg id="volOnIcon" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+            <svg id="volOffIcon" class="icon hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>
+          </button>
+
+          <select id="voiceSelect" class="ui-select voice-select" aria-label="Teacher voice">
+            <option value="andrew" selected>Andrew (US)</option>
+            <option value="emma">Emma (US)</option>
+            <option value="prabhat">Prabhat (IN)</option>
+            <option value="neerja">Neerja (IN)</option>
+            <option value="sonia">Sonia (UK)</option>
+            <option value="browser">System Voice</option>
+          </select>
+
+          <select id="speedSelect" class="ui-select speed-select" aria-label="Playback speed">
+            <option value="0.9">0.9x</option>
+            <option value="1.0" selected>1.0x</option>
+            <option value="1.15">1.15x</option>
+            <option value="1.3">1.3x</option>
+          </select>
+
+          <button id="captionsToggleBtn" class="btn btn-ghost btn-icon btn-sm active" type="button" title="Toggle captions">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M7 15h4M15 15h2M7 11h2M13 11h4"/></svg>
+          </button>
+        </div>
+
+        <!-- Right: Clean Ask Teacher Interrupt Bar -->
+        <form id="chatForm" class="ask-bar">
+          <button id="toggleQaDrawerBtn" type="button" class="btn btn-ghost btn-sm qa-toggle-btn" title="View Q&A thread">
+            <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+            <span id="qaCountBadge">0</span>
+          </button>
+          <div class="ask-input-wrap">
+            <input
+              id="chatInput"
+              type="text"
+              class="ask-input"
+              placeholder="Ask a question to pause & ask..."
+              autocomplete="off"
+            />
+            <button id="micBtn" type="button" class="btn btn-ghost btn-icon btn-xs hidden" title="Voice input">
+              <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>
+            </button>
+          </div>
+          <button id="resumeQuickBtn" type="button" class="btn btn-secondary btn-sm hidden">Resume</button>
+          <button id="askBtn" type="submit" class="btn btn-secondary btn-sm">Ask</button>
+        </form>
+      </div>
+    </footer>
+  </div>
+
+  <!-- New Lecture Modal -->
+  <div id="creatorModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <h2 id="modalTitle">Create lecture</h2>
+          <p>Describe the topic, target audience, and preferred teaching approach.</p>
+        </div>
+        <button id="closeModalBtn" class="btn btn-ghost btn-icon btn-sm" type="button" title="Close">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+
+      <div id="modalStep1" class="modal-body">
+        <label class="field-label" for="promptInput">Topic prompt</label>
+        <textarea id="promptInput" class="ui-textarea" rows="3" placeholder="e.g., Teach Transformer Self-Attention to intermediate CS students in 20 minutes with a step-by-step worked example."></textarea>
+
+        <div class="starter-row">
+          <span class="starter-label">Examples:</span>
+          <button type="button" class="example-link" data-prompt="Teach Zero-shot vs Few-shot Prompting for intermediate AI builders in 20 minutes with worked examples and a touch of Bollywood flair.">Zero-shot vs Few-shot Prompting</button>
+          <button type="button" class="example-link" data-prompt="Explain How Transformer Self-Attention Works for university CS students in 25 minutes with a step-by-step matrix example.">Transformer Self-Attention</button>
+          <button type="button" class="example-link" data-prompt="Teach Docker Containers vs Virtual Machines for beginner developers in 15 minutes with practical commands and pitfalls.">Docker vs Virtual Machines</button>
+        </div>
+
+        <div class="modal-footer">
+          <button id="quickGenerateBtn" class="btn btn-secondary" type="button">Generate directly</button>
+          <button id="planBtn" class="btn btn-primary" type="button">Review curriculum plan</button>
+        </div>
+      </div>
+
+      <div id="modalStep2" class="modal-body hidden">
+        <div class="plan-grid">
+          <div>
+            <label class="field-label" for="planTopic">Topic title</label>
+            <input id="planTopic" class="ui-input" type="text" />
+          </div>
+          <div>
+            <label class="field-label" for="planAudience">Audience level</label>
+            <input id="planAudience" class="ui-input" type="text" />
+          </div>
+          <div>
+            <label class="field-label" for="planDuration">Duration</label>
+            <input id="planDuration" class="ui-input" type="text" />
+          </div>
+          <div>
+            <label class="field-label" for="planStyle">Teaching style</label>
+            <input id="planStyle" class="ui-input" type="text" />
+          </div>
+          <div>
+            <label class="field-label" for="planSlides">Slides (7–12)</label>
+            <input id="planSlides" class="ui-input" type="number" min="7" max="12" value="9" />
+          </div>
+          <div>
+            <label class="field-label" for="planFolder">Folder name (optional)</label>
+            <input id="planFolder" class="ui-input" type="text" placeholder="Auto-generated from topic" />
+          </div>
+        </div>
+
+        <label class="field-label" for="planGoals" style="margin-top: 16px;">Learning objectives (one per line)</label>
+        <textarea id="planGoals" class="ui-textarea" rows="4"></textarea>
+
+        <div class="refine-row">
+          <input id="refineFeedback" class="ui-input" type="text" placeholder="Request adjustments (e.g., add a Python code walkthrough)..." />
+          <button id="refineBtn" class="btn btn-secondary btn-sm" type="button">Refine plan</button>
+        </div>
+
+        <div class="modal-footer">
+          <button id="backToStep1Btn" class="btn btn-ghost" type="button">Back</button>
+          <button id="generateBtn" class="btn btn-primary" type="button">Generate lecture</button>
+        </div>
+      </div>
+
+      <div id="modalLoading" class="modal-loading hidden">
+        <div class="spinner" aria-hidden="true"></div>
+        <h3 id="loadingTitle">Building lecture package</h3>
+        <p id="loadingSubtitle">Structuring slides, exporting PowerPoint, writing synchronized narration, and creating the quiz.</p>
+      </div>
+    </div>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

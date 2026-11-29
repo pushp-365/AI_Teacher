@@ -1,0 +1,951 @@
+{
+  "project_id": "Cryptography_in_20_Minutes_Securing_the_Digital_World",
+  "created_at": "2026-11-26T10:38:45.424388+00:00",
+  "topic_data": {
+    "topic": "Cryptography in 20 Minutes: Securing the Digital World",
+    "audience_level": "Beginner",
+    "duration": "20 minutes",
+    "teaching_style": "Engaging Interactive Mentor",
+    "slide_count": 9,
+    "key_goals": [
+      "Differentiate between encryption and hashing with real-world analogies",
+      "Explain the core concepts of symmetric vs. asymmetric key cryptography",
+      "Identify common cryptographic protocols (TLS, AES) and their use cases",
+      "Recognize basic security threats like man-in-the-middle attacks",
+      "Apply basic principles to evaluate the security of a simple digital communication"
+    ]
+  },
+  "slides": [
+    {
+      "layout": "cover",
+      "title": "Cryptography in 20 Minutes",
+      "subtitle": "Unlocking the secrets behind secure digital communication",
+      "tagline": "Beginner • 20 Minutes",
+      "key_highlight": "How do you trust a stranger on the internet?",
+      "speaker_notes": "Welcome everyone. In the next 20 minutes, we will demystify the invisible shield protecting your bank accounts, emails, and messages. We will move from abstract math to real-world application, ensuring you understand not just what cryptography is, but how it keeps the digital world safe.",
+      "slide_index": 0,
+      "bullets": [
+        "Unlocking the secrets behind secure digital communication",
+        "How do you trust a stranger on the internet?"
+      ]
+    },
+    {
+      "layout": "objectives",
+      "title": "What You Will Master Today",
+      "subtitle": "Your roadmap to cryptographic literacy",
+      "bullets": [
+        "Differentiate encryption and hashing using tangible real-world analogies",
+        "Explain symmetric vs. asymmetric key cryptography mechanisms clearly",
+        "Identify TLS and AES protocols and their specific use cases",
+        "Recognize man-in-the-middle attacks and basic security threats",
+        "Apply principles to evaluate simple digital communication security"
+      ],
+      "callout": "Understanding these basics empowers you to make informed security decisions in your daily digital life.",
+      "speaker_notes": "By the end of this session, you won't just know the terms; you will understand the logic. We will cover the two main types of keys, the difference between hiding data and verifying integrity, and how protocols like TLS glue it all together.",
+      "slide_index": 1
+    },
+    {
+      "layout": "concept",
+      "title": "Core Foundations & Mental Model",
+      "subtitle": "Encryption vs. Hashing: The Two Pillars",
+      "summary": "Cryptography relies on two distinct functions: reversible hiding (encryption) and irreversible fingerprinting (hashing).",
+      "cards": [
+        {
+          "tag": "PILLAR 1",
+          "heading": "Encryption",
+          "body": "Reversible transformation of data using a key. Like locking a diary with a padlock; only the key holder can read it. Essential for confidentiality, ensuring only intended recipients access the content."
+        },
+        {
+          "tag": "PILLAR 2",
+          "heading": "Hashing",
+          "body": "One-way function creating a fixed-size digital fingerprint. Like grinding a document into dust; you cannot reconstruct the original. Used for integrity checks and password storage, not for hiding content."
+        },
+        {
+          "tag": "PILLAR 3",
+          "heading": "The Key",
+          "body": "The secret parameter that controls the transformation. Without the correct key, encryption is indistinguishable from random noise. The strength of the system depends entirely on the secrecy and length of this key."
+        }
+      ],
+      "callout": "Rule of Thumb: Encryption hides the message; Hashing proves the message hasn't changed.",
+      "speaker_notes": "Beginners often confuse these. Emphasize that you can decrypt an encrypted message if you have the key, but you can never reverse a hash to get the original data. This distinction is fundamental to how we verify data integrity versus confidentiality.",
+      "slide_index": 2,
+      "bullets": [
+        "Encryption: Reversible transformation of data using a key. Like locking a diary with a padlock; only the key holder can read it. Essential for confidentiality, ensuring only intended recipients access the content.",
+        "Hashing: One-way function creating a fixed-size digital fingerprint. Like grinding a document into dust; you cannot reconstruct the original. Used for integrity checks and password storage, not for hiding content.",
+        "The Key: The secret parameter that controls the transformation. Without the correct key, encryption is indistinguishable from random noise. The strength of the system depends entirely on the secrecy and length of this key."
+      ]
+    },
+    {
+      "layout": "flow",
+      "title": "How It Works Step-by-Step",
+      "subtitle": "The Symmetric vs. Asymmetric Dance",
+      "steps": [
+        {
+          "title": "1. Key Generation",
+          "description": "Create a pair of keys or a single shared secret.",
+          "detail": "In asymmetric crypto, generate a public key (shareable) and a private key (secret). In symmetric, both parties must agree on one secret key."
+        },
+        {
+          "title": "2. Key Exchange",
+          "description": "Securely share the necessary key material.",
+          "detail": "Asymmetric allows sending the public key openly. Symmetric requires a secure channel (like Diffie-Hellman) to establish the shared secret without exposing it."
+        },
+        {
+          "title": "3. Encryption",
+          "description": "Sender encrypts plaintext using the recipient's public key.",
+          "detail": "The data is scrambled into ciphertext. Only the holder of the corresponding private key can reverse this process, ensuring confidentiality during transit."
+        },
+        {
+          "title": "4. Decryption",
+          "description": "Recipient decrypts ciphertext using their private key.",
+          "detail": "The original plaintext is recovered. If the keys don't match, the output is garbage, signaling a failure in the process or a tampering attempt."
+        }
+      ],
+      "callout": "Asymmetric is slow but great for key exchange; Symmetric is fast but hard to share securely.",
+      "speaker_notes": "This flow highlights why we use both. Asymmetric cryptography is computationally expensive, so we use it just to agree on a symmetric key. Then, we use the fast symmetric key for the bulk of the data transfer. This hybrid approach is the backbone of modern security.",
+      "slide_index": 3,
+      "bullets": [
+        "1. Key Generation: Create a pair of keys or a single shared secret.",
+        "2. Key Exchange: Securely share the necessary key material.",
+        "3. Encryption: Sender encrypts plaintext using the recipient's public key.",
+        "4. Decryption: Recipient decrypts ciphertext using their private key."
+      ]
+    },
+    {
+      "layout": "worked_example",
+      "title": "Worked Example in Action",
+      "subtitle": "Securing a Message with RSA and AES",
+      "scenario": "Alice wants to send a secret message to Bob over an insecure network. She uses a hybrid encryption scheme.",
+      "code_or_example": "1. Alice generates a random AES key (K).\n2. Alice encrypts K using Bob's Public Key (PK_Bob) -> Encrypted_Key.\n3. Alice encrypts Message using K -> Ciphertext.\n4. Alice sends (Encrypted_Key, Ciphertext) to Bob.\n5. Bob decrypts Encrypted_Key using his Private Key (SK_Bob) -> K.\n6. Bob decrypts Ciphertext using K -> Message.",
+      "walkthrough": [
+        "Step 1-2: Alice uses Bob's public key to lock the AES key. Only Bob's private key can unlock it, solving the key distribution problem.",
+        "Step 3: Alice uses the fast AES algorithm to encrypt the actual message with the random key K. This is efficient for large data.",
+        "Step 5-6: Bob uses his private key to retrieve K, then uses K to decrypt the message. The combination ensures both security and speed."
+      ],
+      "speaker_notes": "This is the exact mechanism behind HTTPS. Notice how we never send the AES key in plain text. We wrap it in the public key envelope. This is why you see 'TLS' in your browser—it's automating this dance every time you visit a secure site.",
+      "slide_index": 4,
+      "bullets": [
+        "Alice wants to send a secret message to Bob over an insecure network. She uses a hybrid encryption scheme.",
+        "Step 1-2: Alice uses Bob's public key to lock the AES key. Only Bob's private key can unlock it, solving the key distribution problem.",
+        "Step 3: Alice uses the fast AES algorithm to encrypt the actual message with the random key K. This is efficient for large data.",
+        "Step 5-6: Bob uses his private key to retrieve K, then uses K to decrypt the message. The combination ensures both security and speed."
+      ]
+    },
+    {
+      "layout": "comparison",
+      "title": "Side-by-Side Comparison & Trade-Offs",
+      "subtitle": "Symmetric vs. Asymmetric Cryptography",
+      "headers": [
+        "Dimension",
+        "Symmetric (Shared Key)",
+        "Asymmetric (Public/Private)"
+      ],
+      "rows": [
+        [
+          "Key Usage",
+          "Same key for encryption and decryption",
+          "Different keys: public for encrypt, private for decrypt"
+        ],
+        [
+          "Speed",
+          "Very fast, suitable for large data volumes",
+          "Slow, computationally intensive for large data"
+        ],
+        [
+          "Key Distribution",
+          "Hard to share securely over open networks",
+          "Easy to share public keys; private stays secret"
+        ],
+        [
+          "Best For",
+          "Bulk data encryption (AES, ChaCha20)",
+          "Key exchange, digital signatures, identity verification"
+        ]
+      ],
+      "takeaway": "Use asymmetric to share the key, then switch to symmetric for the actual data transfer.",
+      "speaker_notes": "This table is crucial for understanding why we don't just use one type. Asymmetric is like a mail slot—anyone can drop a letter in, but only the owner has the key to the mailbox. Symmetric is like a vault door—fast to open if you have the key, but hard to get the key to the other person safely.",
+      "slide_index": 5,
+      "bullets": [
+        "Key Usage | Same key for encryption and decryption | Different keys: public for encrypt, private for decrypt",
+        "Speed | Very fast, suitable for large data volumes | Slow, computationally intensive for large data",
+        "Key Distribution | Hard to share securely over open networks | Easy to share public keys; private stays secret",
+        "Best For | Bulk data encryption (AES, ChaCha20) | Key exchange, digital signatures, identity verification"
+      ]
+    },
+    {
+      "layout": "pitfalls",
+      "title": "Common Pitfalls & How to Fix Them",
+      "subtitle": "Avoiding traps beginners and practitioners hit",
+      "mistakes": [
+        {
+          "mistake": "Man-in-the-Middle (MitM) Attack",
+          "why_it_fails": "Attacker intercepts communication, impersonating both parties to steal keys or data.",
+          "fix": "Use Certificate Authorities (CAs) and TLS to verify identity. Never trust unencrypted channels for key exchange."
+        },
+        {
+          "mistake": "Weak or Reused Keys",
+          "why_it_fails": "Short or predictable keys are easily brute-forced; reusing keys across sessions leaks patterns.",
+          "fix": "Use strong, random keys of sufficient length (e.g., 256-bit AES). Generate fresh keys for each session."
+        },
+        {
+          "mistake": "Confusing Hashing with Encryption",
+          "why_it_fails": "Storing passwords in plain text or using reversible encryption instead of salted hashing.",
+          "fix": "Always use salted, slow hashing algorithms (like bcrypt or Argon2) for password storage, not encryption."
+        }
+      ],
+      "speaker_notes": "The MitM attack is the most common threat. Imagine someone swapping your phone number with a fake one before you call. TLS certificates act like a verified ID badge, ensuring you're talking to the real bank, not a scammer. Also, never store passwords in a way that can be reversed.",
+      "slide_index": 6,
+      "bullets": [
+        "Man-in-the-Middle (MitM) Attack -> Fix: Use Certificate Authorities (CAs) and TLS to verify identity. Never trust unencrypted channels for key exchange.",
+        "Weak or Reused Keys -> Fix: Use strong, random keys of sufficient length (e.g., 256-bit AES). Generate fresh keys for each session.",
+        "Confusing Hashing with Encryption -> Fix: Always use salted, slow hashing algorithms (like bcrypt or Argon2) for password storage, not encryption."
+      ]
+    },
+    {
+      "layout": "recap",
+      "title": "Key Takeaways & Next Steps",
+      "subtitle": "Consolidating what we learned",
+      "takeaways": [
+        "Encryption is reversible; Hashing is a one-way fingerprint.",
+        "Symmetric keys are fast; Asymmetric keys solve distribution.",
+        "TLS combines both: Asymmetric for handshake, Symmetric for data.",
+        "Always verify identity to prevent Man-in-the-Middle attacks."
+      ],
+      "next_steps": "Try inspecting the TLS certificate of your favorite website using browser developer tools to see the public key in action.",
+      "speaker_notes": "You now have the mental model. Remember: Cryptography is not magic; it's math applied to trust. Your next step is to look at the padlock icon in your browser and understand that it represents this entire complex dance happening in milliseconds.",
+      "slide_index": 7,
+      "bullets": [
+        "Encryption is reversible; Hashing is a one-way fingerprint.",
+        "Symmetric keys are fast; Asymmetric keys solve distribution.",
+        "TLS combines both: Asymmetric for handshake, Symmetric for data.",
+        "Always verify identity to prevent Man-in-the-Middle attacks."
+      ]
+    },
+    {
+      "layout": "knowledge_check",
+      "title": "Quick Classroom Check-In",
+      "subtitle": "Test your intuition before the final quiz",
+      "questions": [
+        {
+          "question": "Why do we use asymmetric cryptography to exchange symmetric keys instead of just using asymmetric for everything?",
+          "answer_hint": "Asymmetric is too slow for large data; symmetric is fast. We use asymmetric only for the initial secure key exchange."
+        },
+        {
+          "question": "If you want to verify that a downloaded file hasn't been tampered with, do you use encryption or hashing?",
+          "answer_hint": "Hashing. You compare the file's hash to the known good hash. Encryption would hide the file, not verify its integrity."
+        }
+      ],
+      "speaker_notes": "Let's pause here. Raise your hand if you think the first answer is correct. (Wait for response). Yes, speed is the key differentiator. And for the second, hashing is the integrity check. If the hash matches, the file is authentic. This is how software updates are verified.",
+      "slide_index": 8,
+      "bullets": [
+        "Why do we use asymmetric cryptography to exchange symmetric keys instead of just using asymmetric for everything?",
+        "If you want to verify that a downloaded file hasn't been tampered with, do you use encryption or hashing?"
+      ]
+    }
+  ],
+  "script": {
+    "slides": [
+      {
+        "slide_index": 0,
+        "title": "Cryptography in 20 Minutes",
+        "segments": [
+          {
+            "id": "s1_seg1",
+            "slide_index": 0,
+            "segment_index": 0,
+            "cue": "welcoming",
+            "highlight_index": 0,
+            "board_caption": "Why secure digital talk?",
+            "spoken_text": "Good morning, everyone! In the next twenty minutes we’re going to pull back the curtain on how your messages stay private on the internet. Think of it like a secret handshake that only the right people know—today we’ll learn the moves behind that handshake."
+          },
+          {
+            "id": "s1_seg2",
+            "slide_index": 0,
+            "segment_index": 1,
+            "cue": "excited",
+            "highlight_index": 1,
+            "board_caption": "Trust a stranger online?",
+            "spoken_text": "Ever wonder how you can send a credit‑card number to a website you’ve never met and feel safe? That’s the magic of cryptography, turning strangers into trusted partners by proving identity without ever sharing the secret itself. Let’s dive in and see how that works."
+          }
+        ]
+      },
+      {
+        "slide_index": 1,
+        "title": "What You Will Master Today",
+        "segments": [
+          {
+            "id": "s2_seg1",
+            "slide_index": 1,
+            "segment_index": 0,
+            "cue": "explaining",
+            "highlight_index": 0,
+            "board_caption": "Encryption vs. Hashing",
+            "spoken_text": "First, we’ll untangle encryption and hashing with everyday analogies—locking a diary versus making a fingerprint. By the end you’ll instantly know which tool to reach for in any situation."
+          },
+          {
+            "id": "s2_seg2",
+            "slide_index": 1,
+            "segment_index": 1,
+            "cue": "pointing",
+            "highlight_index": 1,
+            "board_caption": "Symmetric vs. Asymmetric",
+            "spoken_text": "Next we’ll compare symmetric keys—like a shared secret code—and asymmetric keys—like a public lock with a private key. You’ll see why the internet uses both in a clever dance."
+          },
+          {
+            "id": "s2_seg3",
+            "slide_index": 1,
+            "segment_index": 2,
+            "cue": "thinking",
+            "highlight_index": 2,
+            "board_caption": "TLS and AES",
+            "spoken_text": "Then we’ll identify the workhorses TLS and AES, where they live in your browser, and why they’re chosen for specific jobs such as web browsing or file encryption."
+          },
+          {
+            "id": "s2_seg4",
+            "slide_index": 1,
+            "segment_index": 3,
+            "cue": "dramatic",
+            "highlight_index": 3,
+            "board_caption": "Spotting Threats",
+            "spoken_text": "Finally, we’ll expose common attacks like man‑in‑the‑middle and give you a quick checklist to spot weak keys or misplaced hashes, empowering you to protect your own data."
+          }
+        ]
+      },
+      {
+        "slide_index": 2,
+        "title": "Core Foundations & Mental Model",
+        "segments": [
+          {
+            "id": "s3_seg1",
+            "slide_index": 2,
+            "segment_index": 0,
+            "cue": "explaining",
+            "highlight_index": 0,
+            "board_caption": "Encryption = Reversible lock",
+            "spoken_text": "Imagine you have a diary with a padlock. You write a secret, close the lock, and only someone with the matching key can open it. That’s encryption: a reversible transformation that hides the content but lets the right person retrieve it."
+          },
+          {
+            "id": "s3_seg2",
+            "slide_index": 2,
+            "segment_index": 1,
+            "cue": "pointing",
+            "highlight_index": 1,
+            "board_caption": "Hashing = One‑way fingerprint",
+            "spoken_text": "Now picture grinding that diary into dust and keeping a unique imprint of the pages. You can’t rebuild the diary, but you can compare the imprint to verify the original didn’t change. That’s hashing—an irreversible fingerprint for integrity."
+          },
+          {
+            "id": "s3_seg3",
+            "slide_index": 2,
+            "segment_index": 2,
+            "cue": "thinking",
+            "highlight_index": 2,
+            "board_caption": "The Key matters",
+            "spoken_text": "Both processes rely on a secret parameter we call the key. In encryption, the key unlocks the lock; in hashing, the key is the algorithm itself. The longer and more random the key, the harder it is for an attacker to guess."
+          },
+          {
+            "id": "s3_seg4",
+            "slide_index": 2,
+            "segment_index": 3,
+            "cue": "celebrating",
+            "highlight_index": null,
+            "board_caption": "Rule of Thumb",
+            "spoken_text": "Remember: encryption hides, hashing proves. Keep that mental picture handy, and you’ll never mix them up again."
+          }
+        ]
+      },
+      {
+        "slide_index": 3,
+        "title": "How It Works Step-by-Step",
+        "segments": [
+          {
+            "id": "s4_seg1",
+            "slide_index": 3,
+            "segment_index": 0,
+            "cue": "explaining",
+            "highlight_index": 0,
+            "board_caption": "Key Generation",
+            "spoken_text": "Step one is generating keys. In asymmetric cryptography you create a public key you can shout from a rooftop and a private key you keep in a safe. In symmetric cryptography you agree on a single secret that both parties will use."
+          },
+          {
+            "id": "s4_seg2",
+            "slide_index": 3,
+            "segment_index": 1,
+            "cue": "pointing",
+            "highlight_index": 1,
+            "board_caption": "Key Exchange",
+            "spoken_text": "Step two is sharing the keys. With asymmetric crypto you simply broadcast the public key—no secret exposed. With symmetric crypto you need a secure channel, often a Diffie‑Hellman exchange, to agree on the secret without anyone listening."
+          },
+          {
+            "id": "s4_seg3",
+            "slide_index": 3,
+            "segment_index": 2,
+            "cue": "explaining",
+            "highlight_index": 2,
+            "board_caption": "Encryption",
+            "spoken_text": "Step three, the sender encrypts the message. Using the recipient’s public key, the plaintext is scrambled into ciphertext that looks like random noise to anyone without the matching private key."
+          },
+          {
+            "id": "s4_seg4",
+            "slide_index": 3,
+            "segment_index": 3,
+            "cue": "dramatic",
+            "highlight_index": 3,
+            "board_caption": "Decryption",
+            "spoken_text": "Step four, the recipient applies their private key. If the keys match, the original message reappears; if not, you get gibberish, a clear sign something went wrong or someone tried to tamper."
+          }
+        ]
+      },
+      {
+        "slide_index": 4,
+        "title": "Worked Example in Action",
+        "segments": [
+          {
+            "id": "s5_seg1",
+            "slide_index": 4,
+            "segment_index": 0,
+            "cue": "explaining",
+            "highlight_index": 0,
+            "board_caption": "Hybrid Idea",
+            "spoken_text": "Let’s watch Alice and Bob chat. Alice wants to send a secret note over a public Wi‑Fi. She first creates a random AES key—think of it as a one‑time pad that’s fast to use."
+          },
+          {
+            "id": "s5_seg2",
+            "slide_index": 4,
+            "segment_index": 1,
+            "cue": "pointing",
+            "highlight_index": 2,
+            "board_caption": "Locking the AES key",
+            "spoken_text": "Alice encrypts that AES key with Bob’s public RSA key. Only Bob’s private key can unlock it, solving the classic problem of sharing a secret over an insecure line."
+          },
+          {
+            "id": "s5_seg3",
+            "slide_index": 4,
+            "segment_index": 2,
+            "cue": "explaining",
+            "highlight_index": 3,
+            "board_caption": "Fast message encryption",
+            "spoken_text": "Now Alice encrypts the actual message with the AES key. AES is lightning‑fast, so even a large file gets scrambled in milliseconds."
+          },
+          {
+            "id": "s5_seg4",
+            "slide_index": 4,
+            "segment_index": 3,
+            "cue": "celebrating",
+            "highlight_index": 5,
+            "board_caption": "Bob decrypts",
+            "spoken_text": "Bob receives the two pieces, uses his private RSA key to recover the AES key, then uses that key to open the message. The hybrid approach gives us both security and speed."
+          }
+        ]
+      },
+      {
+        "slide_index": 5,
+        "title": "Side-by-Side Comparison & Trade-Offs",
+        "segments": [
+          {
+            "id": "s6_seg1",
+            "slide_index": 5,
+            "segment_index": 0,
+            "cue": "explaining",
+            "highlight_index": 0,
+            "board_caption": "Key Usage",
+            "spoken_text": "In symmetric cryptography both parties share the same secret key—like a common password. In asymmetric cryptography the sender uses the recipient’s public key while the recipient uses a private key, so the keys are never the same."
+          },
+          {
+            "id": "s6_seg2",
+            "slide_index": 5,
+            "segment_index": 1,
+            "cue": "pointing",
+            "highlight_index": 1,
+            "board_caption": "Speed",
+            "spoken_text": "Symmetric algorithms such as AES are extremely fast, making them perfect for bulk data. Asymmetric algorithms like RSA are orders of magnitude slower, which is why we reserve them for small tasks like key exchange."
+          },
+          {
+            "id": "s6_seg3",
+            "slide_index": 5,
+            "segment_index": 2,
+            "cue": "thinking",
+            "highlight_index": 2,
+            "board_caption": "Key Distribution",
+            "spoken_text": "Sharing a symmetric key over an open network is risky—you need a secure tunnel first. With asymmetric cryptography you can publish your public key openly; only the private key stays hidden."
+          },
+          {
+            "id": "s6_seg4",
+            "slide_index": 5,
+            "segment_index": 3,
+            "cue": "celebrating",
+            "highlight_index": 3,
+            "board_caption": "Best Use Cases",
+            "spoken_text": "So the rule of thumb: use symmetric crypto for encrypting large files or streams, and use asymmetric crypto for establishing trust, signing documents, or exchanging the symmetric key itself."
+          }
+        ]
+      },
+      {
+        "slide_index": 6,
+        "title": "Common Pitfalls & How to Fix Them",
+        "segments": [
+          {
+            "id": "s7_seg1",
+            "slide_index": 6,
+            "segment_index": 0,
+            "cue": "dramatic",
+            "highlight_index": 0,
+            "board_caption": "Man‑in‑the‑Middle",
+            "spoken_text": "A classic MITM attack is when an eavesdropper pretends to be both parties, stealing keys or data. The cure is to use certificates from trusted Certificate Authorities and enforce TLS, which authenticates the server’s identity before any keys are exchanged."
+          },
+          {
+            "id": "s7_seg2",
+            "slide_index": 6,
+            "segment_index": 1,
+            "cue": "pointing",
+            "highlight_index": 1,
+            "board_caption": "Weak / Reused Keys",
+            "spoken_text": "Short, predictable keys are like using a cheap lock on a vault—easy to pick. Always generate fresh, random keys of sufficient length—256‑bit for AES—and never reuse the same key across sessions."
+          },
+          {
+            "id": "s7_seg3",
+            "slide_index": 6,
+            "segment_index": 2,
+            "cue": "thinking",
+            "highlight_index": 2,
+            "board_caption": "Hash vs. Encrypt",
+            "spoken_text": "A frequent mistake is storing passwords with reversible encryption. Passwords belong in salted, slow hashes like bcrypt or Argon2. Encryption hides data; hashing proves data hasn’t changed."
+          }
+        ]
+      },
+      {
+        "slide_index": 7,
+        "title": "Key Takeaways & Next Steps",
+        "segments": [
+          {
+            "id": "s8_seg1",
+            "slide_index": 7,
+            "segment_index": 0,
+            "cue": "celebrating",
+            "highlight_index": 0,
+            "board_caption": "Encryption vs. Hashing",
+            "spoken_text": "Remember: encryption is a reversible lock, hashing is a one‑way fingerprint. Use each where it belongs."
+          },
+          {
+            "id": "s8_seg2",
+            "slide_index": 7,
+            "segment_index": 1,
+            "cue": "explaining",
+            "highlight_index": 1,
+            "board_caption": "Symmetric vs. Asymmetric",
+            "spoken_text": "Symmetric keys give you speed; asymmetric keys give you safe distribution. The two together power modern secure communications."
+          },
+          {
+            "id": "s8_seg3",
+            "slide_index": 7,
+            "segment_index": 2,
+            "cue": "pointing",
+            "highlight_index": 2,
+            "board_caption": "TLS handshake",
+            "spoken_text": "TLS starts with an asymmetric handshake to exchange a symmetric session key, then switches to fast symmetric encryption for the rest of the conversation."
+          },
+          {
+            "id": "s8_seg4",
+            "slide_index": 7,
+            "segment_index": 3,
+            "cue": "thinking",
+            "highlight_index": 3,
+            "board_caption": "Verify identity",
+            "spoken_text": "Never skip certificate verification. A trusted identity check stops man‑in‑the‑middle attacks before they even begin."
+          }
+        ]
+      },
+      {
+        "slide_index": 8,
+        "title": "Quick Classroom Check-In",
+        "segments": [
+          {
+            "id": "s9_seg1",
+            "slide_index": 8,
+            "segment_index": 0,
+            "cue": "thinking",
+            "highlight_index": 0,
+            "board_caption": "Why hybrid?",
+            "spoken_text": "Why do we use asymmetric cryptography just to exchange a symmetric key? Because asymmetric operations are computationally heavy—good for a tiny handshake, terrible for streaming a video. Once the fast symmetric key is safely shared, the bulk data moves quickly."
+          },
+          {
+            "id": "s9_seg2",
+            "slide_index": 8,
+            "segment_index": 1,
+            "cue": "pointing",
+            "highlight_index": 1,
+            "board_caption": "Hash for integrity",
+            "spoken_text": "If you download a file and want to be sure it hasn’t been altered, you compute its hash and compare it to the publisher’s known hash. Encryption would hide the file, not prove its integrity."
+          },
+          {
+            "id": "s9_seg3",
+            "slide_index": 8,
+            "segment_index": 2,
+            "cue": "excited",
+            "highlight_index": null,
+            "board_caption": "Ready for quiz",
+            "spoken_text": "Great! You’ve just answered the two key check‑in questions. Keep these ideas front and center as we move to the final quiz—confidence in the concepts is the best preparation."
+          }
+        ]
+      }
+    ],
+    "segments": [
+      {
+        "id": "s1_seg1",
+        "slide_index": 0,
+        "segment_index": 0,
+        "cue": "welcoming",
+        "highlight_index": 0,
+        "board_caption": "Why secure digital talk?",
+        "spoken_text": "Good morning, everyone! In the next twenty minutes we’re going to pull back the curtain on how your messages stay private on the internet. Think of it like a secret handshake that only the right people know—today we’ll learn the moves behind that handshake."
+      },
+      {
+        "id": "s1_seg2",
+        "slide_index": 0,
+        "segment_index": 1,
+        "cue": "excited",
+        "highlight_index": 1,
+        "board_caption": "Trust a stranger online?",
+        "spoken_text": "Ever wonder how you can send a credit‑card number to a website you’ve never met and feel safe? That’s the magic of cryptography, turning strangers into trusted partners by proving identity without ever sharing the secret itself. Let’s dive in and see how that works."
+      },
+      {
+        "id": "s2_seg1",
+        "slide_index": 1,
+        "segment_index": 0,
+        "cue": "explaining",
+        "highlight_index": 0,
+        "board_caption": "Encryption vs. Hashing",
+        "spoken_text": "First, we’ll untangle encryption and hashing with everyday analogies—locking a diary versus making a fingerprint. By the end you’ll instantly know which tool to reach for in any situation."
+      },
+      {
+        "id": "s2_seg2",
+        "slide_index": 1,
+        "segment_index": 1,
+        "cue": "pointing",
+        "highlight_index": 1,
+        "board_caption": "Symmetric vs. Asymmetric",
+        "spoken_text": "Next we’ll compare symmetric keys—like a shared secret code—and asymmetric keys—like a public lock with a private key. You’ll see why the internet uses both in a clever dance."
+      },
+      {
+        "id": "s2_seg3",
+        "slide_index": 1,
+        "segment_index": 2,
+        "cue": "thinking",
+        "highlight_index": 2,
+        "board_caption": "TLS and AES",
+        "spoken_text": "Then we’ll identify the workhorses TLS and AES, where they live in your browser, and why they’re chosen for specific jobs such as web browsing or file encryption."
+      },
+      {
+        "id": "s2_seg4",
+        "slide_index": 1,
+        "segment_index": 3,
+        "cue": "dramatic",
+        "highlight_index": 3,
+        "board_caption": "Spotting Threats",
+        "spoken_text": "Finally, we’ll expose common attacks like man‑in‑the‑middle and give you a quick checklist to spot weak keys or misplaced hashes, empowering you to protect your own data."
+      },
+      {
+        "id": "s3_seg1",
+        "slide_index": 2,
+        "segment_index": 0,
+        "cue": "explaining",
+        "highlight_index": 0,
+        "board_caption": "Encryption = Reversible lock",
+        "spoken_text": "Imagine you have a diary with a padlock. You write a secret, close the lock, and only someone with the matching key can open it. That’s encryption: a reversible transformation that hides the content but lets the right person retrieve it."
+      },
+      {
+        "id": "s3_seg2",
+        "slide_index": 2,
+        "segment_index": 1,
+        "cue": "pointing",
+        "highlight_index": 1,
+        "board_caption": "Hashing = One‑way fingerprint",
+        "spoken_text": "Now picture grinding that diary into dust and keeping a unique imprint of the pages. You can’t rebuild the diary, but you can compare the imprint to verify the original didn’t change. That’s hashing—an irreversible fingerprint for integrity."
+      },
+      {
+        "id": "s3_seg3",
+        "slide_index": 2,
+        "segment_index": 2,
+        "cue": "thinking",
+        "highlight_index": 2,
+        "board_caption": "The Key matters",
+        "spoken_text": "Both processes rely on a secret parameter we call the key. In encryption, the key unlocks the lock; in hashing, the key is the algorithm itself. The longer and more random the key, the harder it is for an attacker to guess."
+      },
+      {
+        "id": "s3_seg4",
+        "slide_index": 2,
+        "segment_index": 3,
+        "cue": "celebrating",
+        "highlight_index": null,
+        "board_caption": "Rule of Thumb",
+        "spoken_text": "Remember: encryption hides, hashing proves. Keep that mental picture handy, and you’ll never mix them up again."
+      },
+      {
+        "id": "s4_seg1",
+        "slide_index": 3,
+        "segment_index": 0,
+        "cue": "explaining",
+        "highlight_index": 0,
+        "board_caption": "Key Generation",
+        "spoken_text": "Step one is generating keys. In asymmetric cryptography you create a public key you can shout from a rooftop and a private key you keep in a safe. In symmetric cryptography you agree on a single secret that both parties will use."
+      },
+      {
+        "id": "s4_seg2",
+        "slide_index": 3,
+        "segment_index": 1,
+        "cue": "pointing",
+        "highlight_index": 1,
+        "board_caption": "Key Exchange",
+        "spoken_text": "Step two is sharing the keys. With asymmetric crypto you simply broadcast the public key—no secret exposed. With symmetric crypto you need a secure channel, often a Diffie‑Hellman exchange, to agree on the secret without anyone listening."
+      },
+      {
+        "id": "s4_seg3",
+        "slide_index": 3,
+        "segment_index": 2,
+        "cue": "explaining",
+        "highlight_index": 2,
+        "board_caption": "Encryption",
+        "spoken_text": "Step three, the sender encrypts the message. Using the recipient’s public key, the plaintext is scrambled into ciphertext that looks like random noise to anyone without the matching private key."
+      },
+      {
+        "id": "s4_seg4",
+        "slide_index": 3,
+        "segment_index": 3,
+        "cue": "dramatic",
+        "highlight_index": 3,
+        "board_caption": "Decryption",
+        "spoken_text": "Step four, the recipient applies their private key. If the keys match, the original message reappears; if not, you get gibberish, a clear sign something went wrong or someone tried to tamper."
+      },
+      {
+        "id": "s5_seg1",
+        "slide_index": 4,
+        "segment_index": 0,
+        "cue": "explaining",
+        "highlight_index": 0,
+        "board_caption": "Hybrid Idea",
+        "spoken_text": "Let’s watch Alice and Bob chat. Alice wants to send a secret note over a public Wi‑Fi. She first creates a random AES key—think of it as a one‑time pad that’s fast to use."
+      },
+      {
+        "id": "s5_seg2",
+        "slide_index": 4,
+        "segment_index": 1,
+        "cue": "pointing",
+        "highlight_index": 2,
+        "board_caption": "Locking the AES key",
+        "spoken_text": "Alice encrypts that AES key with Bob’s public RSA key. Only Bob’s private key can unlock it, solving the classic problem of sharing a secret over an insecure line."
+      },
+      {
+        "id": "s5_seg3",
+        "slide_index": 4,
+        "segment_index": 2,
+        "cue": "explaining",
+        "highlight_index": 3,
+        "board_caption": "Fast message encryption",
+        "spoken_text": "Now Alice encrypts the actual message with the AES key. AES is lightning‑fast, so even a large file gets scrambled in milliseconds."
+      },
+      {
+        "id": "s5_seg4",
+        "slide_index": 4,
+        "segment_index": 3,
+        "cue": "celebrating",
+        "highlight_index": 5,
+        "board_caption": "Bob decrypts",
+        "spoken_text": "Bob receives the two pieces, uses his private RSA key to recover the AES key, then uses that key to open the message. The hybrid approach gives us both security and speed."
+      },
+      {
+        "id": "s6_seg1",
+        "slide_index": 5,
+        "segment_index": 0,
+        "cue": "explaining",
+        "highlight_index": 0,
+        "board_caption": "Key Usage",
+        "spoken_text": "In symmetric cryptography both parties share the same secret key—like a common password. In asymmetric cryptography the sender uses the recipient’s public key while the recipient uses a private key, so the keys are never the same."
+      },
+      {
+        "id": "s6_seg2",
+        "slide_index": 5,
+        "segment_index": 1,
+        "cue": "pointing",
+        "highlight_index": 1,
+        "board_caption": "Speed",
+        "spoken_text": "Symmetric algorithms such as AES are extremely fast, making them perfect for bulk data. Asymmetric algorithms like RSA are orders of magnitude slower, which is why we reserve them for small tasks like key exchange."
+      },
+      {
+        "id": "s6_seg3",
+        "slide_index": 5,
+        "segment_index": 2,
+        "cue": "thinking",
+        "highlight_index": 2,
+        "board_caption": "Key Distribution",
+        "spoken_text": "Sharing a symmetric key over an open network is risky—you need a secure tunnel first. With asymmetric cryptography you can publish your public key openly; only the private key stays hidden."
+      },
+      {
+        "id": "s6_seg4",
+        "slide_index": 5,
+        "segment_index": 3,
+        "cue": "celebrating",
+        "highlight_index": 3,
+        "board_caption": "Best Use Cases",
+        "spoken_text": "So the rule of thumb: use symmetric crypto for encrypting large files or streams, and use asymmetric crypto for establishing trust, signing documents, or exchanging the symmetric key itself."
+      },
+      {
+        "id": "s7_seg1",
+        "slide_index": 6,
+        "segment_index": 0,
+        "cue": "dramatic",
+        "highlight_index": 0,
+        "board_caption": "Man‑in‑the‑Middle",
+        "spoken_text": "A classic MITM attack is when an eavesdropper pretends to be both parties, stealing keys or data. The cure is to use certificates from trusted Certificate Authorities and enforce TLS, which authenticates the server’s identity before any keys are exchanged."
+      },
+      {
+        "id": "s7_seg2",
+        "slide_index": 6,
+        "segment_index": 1,
+        "cue": "pointing",
+        "highlight_index": 1,
+        "board_caption": "Weak / Reused Keys",
+        "spoken_text": "Short, predictable keys are like using a cheap lock on a vault—easy to pick. Always generate fresh, random keys of sufficient length—256‑bit for AES—and never reuse the same key across sessions."
+      },
+      {
+        "id": "s7_seg3",
+        "slide_index": 6,
+        "segment_index": 2,
+        "cue": "thinking",
+        "highlight_index": 2,
+        "board_caption": "Hash vs. Encrypt",
+        "spoken_text": "A frequent mistake is storing passwords with reversible encryption. Passwords belong in salted, slow hashes like bcrypt or Argon2. Encryption hides data; hashing proves data hasn’t changed."
+      },
+      {
+        "id": "s8_seg1",
+        "slide_index": 7,
+        "segment_index": 0,
+        "cue": "celebrating",
+        "highlight_index": 0,
+        "board_caption": "Encryption vs. Hashing",
+        "spoken_text": "Remember: encryption is a reversible lock, hashing is a one‑way fingerprint. Use each where it belongs."
+      },
+      {
+        "id": "s8_seg2",
+        "slide_index": 7,
+        "segment_index": 1,
+        "cue": "explaining",
+        "highlight_index": 1,
+        "board_caption": "Symmetric vs. Asymmetric",
+        "spoken_text": "Symmetric keys give you speed; asymmetric keys give you safe distribution. The two together power modern secure communications."
+      },
+      {
+        "id": "s8_seg3",
+        "slide_index": 7,
+        "segment_index": 2,
+        "cue": "pointing",
+        "highlight_index": 2,
+        "board_caption": "TLS handshake",
+        "spoken_text": "TLS starts with an asymmetric handshake to exchange a symmetric session key, then switches to fast symmetric encryption for the rest of the conversation."
+      },
+      {
+        "id": "s8_seg4",
+        "slide_index": 7,
+        "segment_index": 3,
+        "cue": "thinking",
+        "highlight_index": 3,
+        "board_caption": "Verify identity",
+        "spoken_text": "Never skip certificate verification. A trusted identity check stops man‑in‑the‑middle attacks before they even begin."
+      },
+      {
+        "id": "s9_seg1",
+        "slide_index": 8,
+        "segment_index": 0,
+        "cue": "thinking",
+        "highlight_index": 0,
+        "board_caption": "Why hybrid?",
+        "spoken_text": "Why do we use asymmetric cryptography just to exchange a symmetric key? Because asymmetric operations are computationally heavy—good for a tiny handshake, terrible for streaming a video. Once the fast symmetric key is safely shared, the bulk data moves quickly."
+      },
+      {
+        "id": "s9_seg2",
+        "slide_index": 8,
+        "segment_index": 1,
+        "cue": "pointing",
+        "highlight_index": 1,
+        "board_caption": "Hash for integrity",
+        "spoken_text": "If you download a file and want to be sure it hasn’t been altered, you compute its hash and compare it to the publisher’s known hash. Encryption would hide the file, not prove its integrity."
+      },
+      {
+        "id": "s9_seg3",
+        "slide_index": 8,
+        "segment_index": 2,
+        "cue": "excited",
+        "highlight_index": null,
+        "board_caption": "Ready for quiz",
+        "spoken_text": "Great! You’ve just answered the two key check‑in questions. Keep these ideas front and center as we move to the final quiz—confidence in the concepts is the best preparation."
+      }
+    ],
+    "total_words": 1005,
+    "estimated_minutes": 7
+  },
+  "quiz": [
+    {
+      "id": 1,
+      "question": "Which analogy best describes the difference between encryption and hashing?",
+      "options": [
+        "Encryption is like sending a letter in a sealed envelope; hashing is like taking a photo of the letter.",
+        "Encryption is like taking a photo; hashing is like sending a letter.",
+        "Encryption is like a fingerprint; hashing is like a sealed envelope.",
+        "Encryption is like storing a password; hashing is like sending a letter."
+      ],
+      "correct_index": 0,
+      "explanation": "Encryption transforms data so only the intended recipient can read it, while hashing creates a fixed‑size fingerprint that cannot be reversed."
+    },
+    {
+      "id": 2,
+      "question": "Which scenario best illustrates symmetric‑key cryptography?",
+      "options": [
+        "Alice and Bob share a secret key to encrypt and decrypt messages.",
+        "Alice signs a message with her private key and Bob verifies it with her public key.",
+        "Alice encrypts a message with Bob’s public key and Bob decrypts it with his private key.",
+        "Alice uses a different random key for each message."
+      ],
+      "correct_index": 0,
+      "explanation": "Symmetric cryptography uses the same key for both encryption and decryption; the other options involve asymmetric or random keys."
+    },
+    {
+      "id": 3,
+      "question": "Which protocol is used to secure web traffic over HTTPS?",
+      "options": [
+        "AES",
+        "SSL",
+        "SSH",
+        "IPsec"
+      ],
+      "correct_index": 1,
+      "explanation": "TLS (formerly SSL) is the protocol that secures HTTP traffic; AES is an encryption algorithm, SSH is for remote login, and IPsec is for VPNs."
+    },
+    {
+      "id": 4,
+      "question": "What does a man‑in‑the‑middle attacker do?",
+      "options": [
+        "Intercepts and alters traffic between two parties.",
+        "Brute‑forces a password.",
+        "Steals a private key.",
+        "Performs a denial‑of‑service attack."
+      ],
+      "correct_index": 0,
+      "explanation": "A MITM attacker sits between the communicating parties and can read or modify the traffic."
+    },
+    {
+      "id": 5,
+      "question": "In a simple communication where Alice and Bob use AES‑128 with a shared key K, what is the primary factor that determines security?",
+      "options": [
+        "The secrecy of key K.",
+        "The length of the message.",
+        "The algorithm alone.",
+        "The use of a public key."
+      ],
+      "correct_index": 0,
+      "explanation": "The security of symmetric encryption depends on keeping the shared key secret; message length and algorithm choice are secondary."
+    }
+  ],
+  "files": {
+    "pptx": "Lecture_Package.pptx",
+    "script": "Speaker_Script.txt",
+    "quiz": "Quiz.txt"
+  }
+}

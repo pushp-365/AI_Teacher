@@ -1,0 +1,933 @@
+{
+  "project_id": "Crypto_Fundamentals_for_CS_Students_From_Hashes_to_Consensus",
+  "created_at": "2026-11-29T17:14:16.980055+00:00",
+  "topic_data": {
+    "topic": "Crypto Fundamentals for CS Students: From Hashes to Consensus",
+    "audience_level": "University",
+    "duration": "10 minutes",
+    "teaching_style": "Engaging Interactive Mentor",
+    "slide_count": 7,
+    "key_goals": [
+      "Explain the role of cryptographic hash functions in ensuring data integrity and immutability.",
+      "Differentiate between symmetric and asymmetric encryption, focusing on public-key cryptography in blockchain.",
+      "Describe the mechanism of digital signatures for verifying transaction authenticity.",
+      "Analyze the trade-offs between Proof of Work and Proof of Stake consensus algorithms.",
+      "Identify the core components of a distributed ledger and how they prevent the Byzantine Generals' Problem."
+    ]
+  },
+  "slides": [
+    {
+      "layout": "cover",
+      "title": "Crypto Fundamentals for CS Students",
+      "subtitle": "From Hashes to Consensus: Building Trust in Distributed Systems",
+      "tagline": "University Level • 10 Minutes",
+      "key_highlight": "How do we achieve consensus among untrusted nodes without a central authority?",
+      "speaker_notes": "Welcome, everyone. In the next ten minutes, we will bridge the gap between theoretical cryptography and practical blockchain architecture. We are not just looking at 'crypto' as a financial asset, but as a set of robust computer science primitives that solve the Byzantine Generals' Problem. By the end, you will understand how a simple hash function can secure a global ledger.",
+      "slide_index": 0,
+      "bullets": [
+        "From Hashes to Consensus: Building Trust in Distributed Systems",
+        "How do we achieve consensus among untrusted nodes without a central authority?"
+      ]
+    },
+    {
+      "layout": "objectives",
+      "title": "What You Will Master Today",
+      "subtitle": "Clear learning roadmap for this session",
+      "bullets": [
+        "Explain how cryptographic hashes ensure data integrity and immutability in distributed ledgers.",
+        "Differentiate symmetric vs. asymmetric encryption, focusing on public-key cryptography roles.",
+        "Describe digital signature mechanisms for verifying transaction authenticity and non-repudiation.",
+        "Analyze trade-offs between Proof of Work and Proof of Stake consensus algorithms.",
+        "Identify core distributed ledger components preventing the Byzantine Generals' Problem."
+      ],
+      "callout": "Understanding these primitives is essential for designing secure, decentralized applications beyond just cryptocurrencies.",
+      "speaker_notes": "We have five core objectives. First, we demystify the hash function. Second, we clarify the difference between symmetric and asymmetric keys. Third, we see how signatures prove identity. Fourth, we compare the two main consensus mechanisms. Finally, we tie it all together to see how these pieces prevent malicious behavior in a network.",
+      "slide_index": 1
+    },
+    {
+      "layout": "concept",
+      "title": "Core Foundations & Mental Model",
+      "subtitle": "Breaking down the building blocks",
+      "summary": "Blockchain security relies on three cryptographic pillars: one-way hashing for integrity, asymmetric keys for identity, and consensus for agreement.",
+      "cards": [
+        {
+          "tag": "PILLAR 1",
+          "heading": "Cryptographic Hashing",
+          "body": "SHA-256 maps variable-length input to fixed 256-bit output. It is deterministic, fast, and collision-resistant. Any single-bit change in input results in a completely different hash, ensuring data integrity."
+        },
+        {
+          "tag": "PILLAR 2",
+          "heading": "Asymmetric Cryptography",
+          "body": "Uses a public/private key pair. The public key encrypts or verifies; the private key decrypts or signs. This allows secure communication and identity verification without sharing secret keys over insecure channels."
+        },
+        {
+          "tag": "PILLAR 3",
+          "heading": "Consensus Mechanisms",
+          "body": "Algorithms like PoW or PoS allow distributed nodes to agree on a single version of the truth. They solve the Byzantine Generals' Problem by making attacks economically or computationally infeasible."
+        }
+      ],
+      "callout": "Think of hashing as a digital fingerprint, public keys as a mailbox, and consensus as the voting system.",
+      "speaker_notes": "Let's anchor these concepts. Hashing is our integrity check; if the data changes, the fingerprint changes. Asymmetric crypto is our identity layer; you can prove you are you without revealing your secret. Consensus is the coordination layer; it ensures everyone agrees on the state of the ledger. These three work in tandem.",
+      "slide_index": 2,
+      "bullets": [
+        "Cryptographic Hashing: SHA-256 maps variable-length input to fixed 256-bit output. It is deterministic, fast, and collision-resistant. Any single-bit change in input results in a completely different hash, ensuring data integrity.",
+        "Asymmetric Cryptography: Uses a public/private key pair. The public key encrypts or verifies; the private key decrypts or signs. This allows secure communication and identity verification without sharing secret keys over insecure channels.",
+        "Consensus Mechanisms: Algorithms like PoW or PoS allow distributed nodes to agree on a single version of the truth. They solve the Byzantine Generals' Problem by making attacks economically or computationally infeasible."
+      ]
+    },
+    {
+      "layout": "flow",
+      "title": "How It Works Step-by-Step",
+      "subtitle": "End-to-end execution pipeline",
+      "steps": [
+        {
+          "title": "1. Transaction Creation",
+          "description": "User creates a transaction and signs it with their private key.",
+          "detail": "The signature is a cryptographic proof that the owner authorized the transfer."
+        },
+        {
+          "title": "2. Broadcast & Validation",
+          "description": "Transaction is broadcast to the network; nodes verify the signature.",
+          "detail": "Nodes check if the public key matches the signature and if the sender has sufficient balance."
+        },
+        {
+          "title": "3. Block Assembly",
+          "description": "Valid transactions are grouped into a candidate block by a miner/validator.",
+          "detail": "The block header includes the hash of the previous block, creating a chain."
+        },
+        {
+          "title": "4. Consensus & Commit",
+          "description": "Network agrees on the block via PoW or PoS; block is appended.",
+          "detail": "Once committed, the block becomes immutable due to the linked hash structure."
+        }
+      ],
+      "callout": "The bottleneck is often the consensus phase, where network latency and computational power determine speed.",
+      "speaker_notes": "Here is the lifecycle. It starts with the user signing the transaction. The network validates it using the public key. A validator groups these into a block. Finally, the consensus mechanism ensures this block is the 'official' one. Notice how each step relies on the previous one's cryptographic output.",
+      "slide_index": 3,
+      "bullets": [
+        "1. Transaction Creation: User creates a transaction and signs it with their private key.",
+        "2. Broadcast & Validation: Transaction is broadcast to the network; nodes verify the signature.",
+        "3. Block Assembly: Valid transactions are grouped into a candidate block by a miner/validator.",
+        "4. Consensus & Commit: Network agrees on the block via PoW or PoS; block is appended."
+      ]
+    },
+    {
+      "layout": "worked_example",
+      "title": "Worked Example in Action",
+      "subtitle": "Walking through a real scenario line by line",
+      "scenario": "Alice wants to send 1 BTC to Bob. We examine the cryptographic proof of ownership using ECDSA (Elliptic Curve Digital Signature Algorithm).",
+      "code_or_example": "import hashlib\nimport ecdsa\n\n# Alice's Private Key (Secret)\nprivate_key = ecdsa.SigningKey.generate(curve=ecdsa.NIST256p)\npublic_key = private_key.verifying_key\n\n# Transaction Data\ntx_data = b\"Send 1 BTC to Bob\"\n\n# 1. Sign the transaction\nsignature = private_key.sign(tx_data)\n\n# 2. Verify the signature (Bob/Network does this)\nis_valid = public_key.verify(signature, tx_data)\nprint(f\"Signature Valid: {is_valid}\")\n\n# 3. Hash the transaction for the block\ntx_hash = hashlib.sha256(tx_data).hexdigest()\nprint(f\"Tx Hash: {tx_hash}\")",
+      "walkthrough": [
+        "The private key generates a unique signature for the specific transaction data.",
+        "The public key verifies the signature, proving Alice owns the funds without revealing her private key.",
+        "The SHA-256 hash creates a unique identifier for the transaction, which is then included in the Merkle Tree."
+      ],
+      "speaker_notes": "Let's look at the code. Alice signs the transaction data with her private key. This creates a signature. The network uses her public key to verify this signature. If it matches, the transaction is valid. Note that the private key never leaves Alice's device. This is the core of non-repudiation.",
+      "slide_index": 4,
+      "bullets": [
+        "Alice wants to send 1 BTC to Bob. We examine the cryptographic proof of ownership using ECDSA (Elliptic Curve Digital Signature Algorithm).",
+        "The private key generates a unique signature for the specific transaction data.",
+        "The public key verifies the signature, proving Alice owns the funds without revealing her private key.",
+        "The SHA-256 hash creates a unique identifier for the transaction, which is then included in the Merkle Tree."
+      ]
+    },
+    {
+      "layout": "comparison",
+      "title": "Side-by-Side Comparison & Trade-Offs",
+      "subtitle": "Choosing the right approach for the job",
+      "headers": [
+        "Dimension",
+        "Proof of Work (PoW)",
+        "Proof of Stake (PoS)"
+      ],
+      "rows": [
+        [
+          "Security Model",
+          "Computational cost; 51% attack requires massive hardware.",
+          "Economic stake; 51% attack requires buying majority coins."
+        ],
+        [
+          "Energy Efficiency",
+          "High energy consumption due to mining hardware.",
+          "Low energy consumption; no intensive computation needed."
+        ],
+        [
+          "Decentralization",
+          "Highly decentralized; hardware is accessible to all.",
+          "Risk of centralization among large coin holders."
+        ],
+        [
+          "Best For",
+          "Maximum security and censorship resistance.",
+          "Scalability, sustainability, and faster finality."
+        ]
+      ],
+      "takeaway": "PoW buys security with energy; PoS buys security with capital.",
+      "speaker_notes": "This is the biggest debate in the space. PoW is like a lottery where you buy tickets with electricity. It's secure but expensive. PoS is like a stake in a company; you bet your own coins. If you cheat, you lose your stake. PoS is more efficient but risks centralization if a few people hold too many coins.",
+      "slide_index": 5,
+      "bullets": [
+        "Security Model | Computational cost; 51% attack requires massive hardware. | Economic stake; 51% attack requires buying majority coins.",
+        "Energy Efficiency | High energy consumption due to mining hardware. | Low energy consumption; no intensive computation needed.",
+        "Decentralization | Highly decentralized; hardware is accessible to all. | Risk of centralization among large coin holders.",
+        "Best For | Maximum security and censorship resistance. | Scalability, sustainability, and faster finality."
+      ]
+    },
+    {
+      "layout": "pitfalls",
+      "title": "Common Pitfalls & How to Fix Them",
+      "subtitle": "Avoiding traps beginners and practitioners hit",
+      "mistakes": [
+        {
+          "mistake": "Using MD5 or SHA-1",
+          "why_it_fails": "These algorithms are broken and susceptible to collision attacks.",
+          "fix": "Always use SHA-256 or stronger algorithms for blockchain integrity."
+        },
+        {
+          "mistake": "Storing Private Keys in Code",
+          "why_it_fails": "Hardcoded keys are easily extracted by attackers or malicious insiders.",
+          "fix": "Use Hardware Security Modules (HSMs) or secure enclaves for key management."
+        },
+        {
+          "mistake": "Ignoring 51% Attack Vectors",
+          "why_it_fails": "Assuming consensus is unbreakable without considering economic incentives.",
+          "fix": "Monitor network hash rate or stake distribution for centralization risks."
+        }
+      ],
+      "speaker_notes": "Three big mistakes. First, don't use old hash functions; they are broken. Second, never hardcode private keys; use secure hardware. Third, don't assume consensus is perfect; watch for centralization trends that could enable a 51% attack.",
+      "slide_index": 6,
+      "bullets": [
+        "Using MD5 or SHA-1 -> Fix: Always use SHA-256 or stronger algorithms for blockchain integrity.",
+        "Storing Private Keys in Code -> Fix: Use Hardware Security Modules (HSMs) or secure enclaves for key management.",
+        "Ignoring 51% Attack Vectors -> Fix: Monitor network hash rate or stake distribution for centralization risks."
+      ]
+    },
+    {
+      "layout": "recap",
+      "title": "Key Takeaways & Next Steps",
+      "subtitle": "Consolidating what we learned",
+      "takeaways": [
+        "Hash functions provide immutability by linking blocks via cryptographic fingerprints.",
+        "Asymmetric cryptography enables secure identity and transaction signing.",
+        "Digital signatures prove authenticity without revealing secret keys.",
+        "Consensus mechanisms trade energy or capital for network agreement."
+      ],
+      "next_steps": "Implement a simple Merkle Tree in Python to verify transaction integrity.",
+      "speaker_notes": "To recap: Hashes secure the data, keys secure the identity, and consensus secures the agreement. For your next step, I challenge you to build a simple Merkle Tree. It will give you a hands-on feel for how data integrity is verified at scale.",
+      "slide_index": 7,
+      "bullets": [
+        "Hash functions provide immutability by linking blocks via cryptographic fingerprints.",
+        "Asymmetric cryptography enables secure identity and transaction signing.",
+        "Digital signatures prove authenticity without revealing secret keys.",
+        "Consensus mechanisms trade energy or capital for network agreement."
+      ]
+    },
+    {
+      "layout": "knowledge_check",
+      "title": "Quick Classroom Check-In",
+      "subtitle": "Test your intuition before the final quiz",
+      "questions": [
+        {
+          "question": "Why does changing one bit in a transaction change the entire block hash?",
+          "answer_hint": "Avalanche effect in cryptographic hashing ensures small input changes cause large output changes."
+        },
+        {
+          "question": "In PoS, what is the primary penalty for a malicious validator?",
+          "answer_hint": "Slashing: the validator loses their staked coins as a financial penalty."
+        }
+      ],
+      "speaker_notes": "Let's do a quick check. First, why does a tiny change break the hash? It's the avalanche effect. Second, in PoS, what stops a validator from cheating? Slashing. If you get these right, you are ready for the deeper dive into smart contracts next week.",
+      "slide_index": 8,
+      "bullets": [
+        "Why does changing one bit in a transaction change the entire block hash?",
+        "In PoS, what is the primary penalty for a malicious validator?"
+      ]
+    }
+  ],
+  "script": {
+    "slides": [
+      {
+        "slide_index": 0,
+        "title": "Crypto Fundamentals for CS Students",
+        "segments": [
+          {
+            "id": "s1_seg1",
+            "slide_index": 0,
+            "segment_index": 0,
+            "cue": "welcoming",
+            "highlight_index": 0,
+            "board_caption": "Trust without a central boss",
+            "spoken_text": "Good morning, everyone! Welcome to our fast‑paced dive into crypto fundamentals. Imagine a world where strangers can exchange value without ever meeting a bank or a trusted third party. That’s the promise of distributed systems, and today we’ll unpack how cryptography and clever protocols make that possible. Keep your curiosity switched on, because every concept we explore builds the bridge from simple hashes all the way to full consensus across untrusted nodes."
+          },
+          {
+            "id": "s1_seg2",
+            "slide_index": 0,
+            "segment_index": 1,
+            "cue": "excited",
+            "highlight_index": 1,
+            "board_caption": "Consensus among strangers",
+            "spoken_text": "Our guiding question is: how do we achieve agreement among participants who don’t trust each other? Think of a bustling marketplace where each vendor writes down every sale in a ledger, yet no single vendor controls the book. Through cryptographic proofs and economic incentives, the network collectively decides which version of the ledger is the true one. Over the next ten minutes we’ll see the mechanics, the trade‑offs, and the real‑world analogies that make this magic work."
+          }
+        ]
+      },
+      {
+        "slide_index": 1,
+        "title": "What You Will Master Today",
+        "segments": [
+          {
+            "id": "s2_seg1",
+            "slide_index": 1,
+            "segment_index": 0,
+            "cue": "welcoming",
+            "highlight_index": 0,
+            "board_caption": "Hashes keep data honest",
+            "spoken_text": "First, we’ll explore cryptographic hashes. Picture a fingerprint that uniquely identifies a document; if even a single pixel changes, the fingerprint completely changes. This property guarantees data integrity and immutability in a distributed ledger, because anyone can recompute the hash and instantly detect tampering."
+          },
+          {
+            "id": "s2_seg2",
+            "slide_index": 1,
+            "segment_index": 1,
+            "cue": "explaining",
+            "highlight_index": 1,
+            "board_caption": "Keys lock and unlock",
+            "spoken_text": "Next, we’ll differentiate symmetric and asymmetric encryption. In symmetric schemes the same secret key encrypts and decrypts, which works great for closed groups. Asymmetric cryptography, however, gives each participant a public key that anyone can use to encrypt or verify, and a private key that only the owner can decrypt or sign. This public‑key model is the backbone of secure identity without sharing secrets over the internet."
+          },
+          {
+            "id": "s2_seg3",
+            "slide_index": 1,
+            "segment_index": 2,
+            "cue": "pointing",
+            "highlight_index": 2,
+            "board_caption": "Signatures prove you sent it",
+            "spoken_text": "Then we’ll dive into digital signatures. When you sign a transaction with your private key, you produce a mathematical proof that only you could have generated. The network uses your public key to verify that proof, ensuring authenticity and non‑repudiation—meaning you cannot later deny having sent the transaction."
+          },
+          {
+            "id": "s2_seg4",
+            "slide_index": 1,
+            "segment_index": 3,
+            "cue": "thinking",
+            "highlight_index": 3,
+            "board_caption": "PoW vs PoS trade‑offs",
+            "spoken_text": "Finally, we’ll compare Proof of Work and Proof of Stake consensus algorithms. PoW relies on computational puzzles that consume energy, while PoS selects validators based on the amount of cryptocurrency they lock up. We’ll analyze the security, energy, and decentralization trade‑offs of each approach, giving you the insight to choose the right tool for a given application."
+          }
+        ]
+      },
+      {
+        "slide_index": 2,
+        "title": "Core Foundations & Mental Model",
+        "segments": [
+          {
+            "id": "s3_seg1",
+            "slide_index": 2,
+            "segment_index": 0,
+            "cue": "explaining",
+            "highlight_index": 0,
+            "board_caption": "Hash = digital fingerprint",
+            "spoken_text": "Let’s start with cryptographic hashing. SHA‑256 takes any input—whether a short string or a massive file—and produces a fixed 256‑bit output. It’s deterministic, fast, and collision‑resistant, meaning two different inputs will almost never share the same hash. This one‑way function acts like a digital fingerprint; any tiny change in the input, even flipping a single bit, results in a completely different hash, which is why hashes are perfect for verifying data integrity across a distributed ledger."
+          },
+          {
+            "id": "s3_seg2",
+            "slide_index": 2,
+            "segment_index": 1,
+            "cue": "pointing",
+            "highlight_index": 1,
+            "board_caption": "Public key = mailbox",
+            "spoken_text": "Now, asymmetric cryptography introduces a public‑private key pair. Think of the public key as an open mailbox where anyone can drop a sealed letter, while the private key is the unique key that opens the mailbox. The public key can encrypt data or verify a signature, but only the holder of the private key can decrypt or create a signature. This separation lets us establish secure communication and identity without ever transmitting the secret over an insecure channel."
+          },
+          {
+            "id": "s3_seg3",
+            "slide_index": 2,
+            "segment_index": 2,
+            "cue": "thinking",
+            "highlight_index": 2,
+            "board_caption": "Consensus = voting",
+            "spoken_text": "Finally, consensus mechanisms let a network of independent nodes agree on a single history. Whether through Proof of Work’s computational race or Proof of Stake’s economic stake, the protocol makes it prohibitively expensive for an attacker to rewrite history. In essence, consensus is a sophisticated voting system where the cost of cheating outweighs any potential gain, thereby solving the classic Byzantine Generals’ Problem in a decentralized setting."
+          }
+        ]
+      },
+      {
+        "slide_index": 3,
+        "title": "How It Works Step-by-Step",
+        "segments": [
+          {
+            "id": "s4_seg1",
+            "slide_index": 3,
+            "segment_index": 0,
+            "cue": "explaining",
+            "highlight_index": 0,
+            "board_caption": "Sign the transaction",
+            "spoken_text": "Step one: a user creates a transaction and signs it with their private key. The signature is a cryptographic proof that the owner authorized the transfer, similar to signing a check with a unique ink that only the account holder can produce. This signature binds the transaction data to the user’s identity without revealing the private key itself."
+          },
+          {
+            "id": "s4_seg2",
+            "slide_index": 3,
+            "segment_index": 1,
+            "cue": "pointing",
+            "highlight_index": 1,
+            "board_caption": "Network checks signature",
+            "spoken_text": "Step two: the transaction is broadcast to the peer‑to‑peer network. Each node receives the data, extracts the public key, and verifies the signature. Nodes also confirm that the sender’s account has sufficient balance. If any check fails, the transaction is discarded, ensuring that only valid, authorized moves make it forward."
+          },
+          {
+            "id": "s4_seg3",
+            "slide_index": 3,
+            "segment_index": 2,
+            "cue": "thinking",
+            "highlight_index": 2,
+            "board_caption": "Miner builds a block",
+            "spoken_text": "Step three: a miner or validator collects a batch of verified transactions and assembles them into a candidate block. The block header includes the hash of the previous block, linking them together like a chain of interlocked rings. This structure guarantees that altering any earlier block would break the hash links, making tampering evident."
+          },
+          {
+            "id": "s4_seg4",
+            "slide_index": 3,
+            "segment_index": 3,
+            "cue": "dramatic",
+            "highlight_index": 3,
+            "board_caption": "Consensus locks the block",
+            "spoken_text": "Step four: the network reaches consensus on the candidate block. In Proof of Work, miners race to solve a hash puzzle; the first to succeed broadcasts the solution, and the rest accept the block. In Proof of Stake, a validator is randomly selected based on stake, proposes the block, and others attest to it. Once the block is committed, it becomes immutable, cementing the transaction history."
+          }
+        ]
+      },
+      {
+        "slide_index": 4,
+        "title": "Worked Example in Action",
+        "segments": [
+          {
+            "id": "s5_seg1",
+            "slide_index": 4,
+            "segment_index": 0,
+            "cue": "welcoming",
+            "highlight_index": 0,
+            "board_caption": "Alice wants to pay Bob",
+            "spoken_text": "Let’s walk through a concrete example. Alice wants to send one Bitcoin to Bob. She starts by constructing a transaction that specifies the amount, the recipient address, and a reference to her unspent outputs. This raw data is then fed into her private key to generate a digital signature using the Elliptic Curve Digital Signature Algorithm, or ECDSA."
+          },
+          {
+            "id": "s5_seg2",
+            "slide_index": 4,
+            "segment_index": 1,
+            "cue": "explaining",
+            "highlight_index": 1,
+            "board_caption": "Private key creates signature",
+            "spoken_text": "Using her private key, Alice signs the transaction data. The resulting signature is a unique string that can only be produced by someone who knows the private key. Even if an attacker sees the signature and the transaction, they cannot reverse‑engineer the private key because ECDSA is mathematically one‑way. This signature travels with the transaction to the network."
+          },
+          {
+            "id": "s5_seg3",
+            "slide_index": 4,
+            "segment_index": 2,
+            "cue": "pointing",
+            "highlight_index": 2,
+            "board_caption": "Public key checks authenticity",
+            "spoken_text": "When Bob’s node—or any other validator—receives the transaction, it extracts Alice’s public key from the address and runs the verification algorithm. If the public key successfully validates the signature against the transaction data, the network is convinced that Alice indeed authorized the transfer, all without ever exposing her secret key."
+          },
+          {
+            "id": "s5_seg4",
+            "slide_index": 4,
+            "segment_index": 3,
+            "cue": "thinking",
+            "highlight_index": 3,
+            "board_caption": "Hash IDs the transaction",
+            "spoken_text": "Finally, the transaction data is hashed with SHA‑256, producing a unique identifier that will later be placed in the block’s Merkle tree. This hash serves as a concise fingerprint for the transaction, allowing the block to reference it efficiently and enabling quick integrity checks. If anyone tries to alter the transaction, the hash changes, breaking the Merkle root and alerting the network."
+          }
+        ]
+      },
+      {
+        "slide_index": 5,
+        "title": "Side-by-Side Comparison & Trade-Offs",
+        "segments": [
+          {
+            "id": "s6_seg1",
+            "slide_index": 5,
+            "segment_index": 0,
+            "cue": "explaining",
+            "highlight_index": 0,
+            "board_caption": "Security: compute vs stake",
+            "spoken_text": "Let’s compare Proof of Work and Proof of Stake along the security dimension. PoW relies on massive computational power; an attacker would need to control over half of the network’s hash rate, which translates into expensive hardware and electricity. PoS, on the other hand, ties security to economic stake—an attacker must acquire more than 50 % of the total token supply, which is financially prohibitive for large, liquid markets."
+          },
+          {
+            "id": "s6_seg2",
+            "slide_index": 5,
+            "segment_index": 1,
+            "cue": "pointing",
+            "highlight_index": 1,
+            "board_caption": "Energy use differs",
+            "spoken_text": "Energy efficiency is the next stark contrast. PoW mining consumes gigawatts of electricity worldwide, comparable to the power usage of a small country, because miners continuously solve cryptographic puzzles. PoS eliminates that intensive computation; validators are chosen based on the amount of cryptocurrency they lock up, resulting in orders of magnitude lower energy consumption, making PoS far more sustainable for large‑scale deployments."
+          },
+          {
+            "id": "s6_seg3",
+            "slide_index": 5,
+            "segment_index": 2,
+            "cue": "thinking",
+            "highlight_index": 2,
+            "board_caption": "Who controls the network?",
+            "spoken_text": "Decentralization also diverges. PoW’s barrier to entry is hardware cost, which can be mitigated by commodity GPUs or ASICs, allowing a broad set of participants. PoS can inadvertently centralize power among large token holders, because the more coins you stake, the higher your chance of being selected to propose blocks. This creates a tension between economic influence and network openness."
+          },
+          {
+            "id": "s6_seg4",
+            "slide_index": 5,
+            "segment_index": 3,
+            "cue": "celebrating",
+            "highlight_index": 3,
+            "board_caption": "Choosing the right tool",
+            "spoken_text": "Finally, consider the best‑fit use case. PoW shines where maximum security and censorship resistance are paramount, such as Bitcoin’s store‑of‑value role. PoS excels where scalability, faster finality, and lower operational costs matter, making it attractive for smart‑contract platforms and enterprise blockchains. Understanding these trade‑offs lets you match the consensus mechanism to the problem you’re solving."
+          }
+        ]
+      },
+      {
+        "slide_index": 6,
+        "title": "Common Pitfalls & How to Fix Them",
+        "segments": [
+          {
+            "id": "s7_seg1",
+            "slide_index": 6,
+            "segment_index": 0,
+            "cue": "dramatic",
+            "highlight_index": 0,
+            "board_caption": "Old hashes are broken",
+            "spoken_text": "A frequent mistake is using outdated hash functions like MD5 or SHA‑1. Both have known collision attacks, meaning an adversary can craft two different inputs that produce the same hash, breaking the integrity guarantee. The fix is simple: always adopt SHA‑256 or stronger algorithms such as SHA‑3 for any blockchain‑related hashing, ensuring collision resistance and future‑proof security."
+          },
+          {
+            "id": "s7_seg2",
+            "slide_index": 6,
+            "segment_index": 1,
+            "cue": "explaining",
+            "highlight_index": 1,
+            "board_caption": "Never hardcode keys",
+            "spoken_text": "Another dangerous practice is storing private keys directly in source code or configuration files. Hard‑coded keys are trivially extracted by reverse engineering or insider threats, compromising the entire system. Instead, use Hardware Security Modules, secure enclaves, or dedicated key‑management services that keep keys isolated, encrypted, and accessible only through controlled APIs."
+          },
+          {
+            "id": "s7_seg3",
+            "slide_index": 6,
+            "segment_index": 2,
+            "cue": "pointing",
+            "highlight_index": 2,
+            "board_caption": "Watch for centralization",
+            "spoken_text": "Finally, ignoring 51 % attack vectors can be fatal. Even a seemingly secure network can become vulnerable if mining power or stake concentrates in the hands of a few entities. The remedy is continuous monitoring of hash‑rate distribution for PoW or stake distribution for PoS, and implementing governance or incentive mechanisms that discourage excessive centralization."
+          }
+        ]
+      },
+      {
+        "slide_index": 7,
+        "title": "Key Takeaways & Next Steps",
+        "segments": [
+          {
+            "id": "s8_seg1",
+            "slide_index": 7,
+            "segment_index": 0,
+            "cue": "celebrating",
+            "highlight_index": 0,
+            "board_caption": "Hashes lock the chain",
+            "spoken_text": "Remember, cryptographic hash functions give us immutable fingerprints that link each block to its predecessor. This chaining makes any attempt to rewrite history immediately visible, because a single altered transaction changes the block’s hash and all downstream hashes."
+          },
+          {
+            "id": "s8_seg2",
+            "slide_index": 7,
+            "segment_index": 1,
+            "cue": "explaining",
+            "highlight_index": 1,
+            "board_caption": "Keys give identity",
+            "spoken_text": "Asymmetric cryptography provides each participant with a unique public‑private key pair, enabling secure identity verification and confidential communication without ever sharing secrets over the network."
+          },
+          {
+            "id": "s8_seg3",
+            "slide_index": 7,
+            "segment_index": 2,
+            "cue": "pointing",
+            "highlight_index": 2,
+            "board_caption": "Signatures prove you",
+            "spoken_text": "Digital signatures bind a transaction to its creator, offering authenticity and non‑repudiation. The network can verify the signature with the public key, ensuring that only the rightful owner could have issued the transaction."
+          },
+          {
+            "id": "s8_seg4",
+            "slide_index": 7,
+            "segment_index": 3,
+            "cue": "thinking",
+            "highlight_index": 3,
+            "board_caption": "Consensus trades energy or capital",
+            "spoken_text": "Consensus mechanisms resolve the Byzantine Generals’ Problem by making attacks economically or computationally infeasible. Proof of Work trades energy for security, while Proof of Stake trades capital for the same goal, each with distinct implications for scalability, decentralization, and sustainability."
+          }
+        ]
+      },
+      {
+        "slide_index": 8,
+        "title": "Quick Classroom Check-In",
+        "segments": [
+          {
+            "id": "s9_seg1",
+            "slide_index": 8,
+            "segment_index": 0,
+            "cue": "thinking",
+            "highlight_index": 0,
+            "board_caption": "Bit flip ripples",
+            "spoken_text": "First question: why does flipping a single bit in a transaction cause the entire block hash to change? The answer lies in the avalanche effect of cryptographic hash functions—tiny input changes produce completely different outputs, ensuring that any tampering propagates through the Merkle root and the block header, instantly breaking the chain’s integrity."
+          },
+          {
+            "id": "s9_seg2",
+            "slide_index": 8,
+            "segment_index": 1,
+            "cue": "explaining",
+            "highlight_index": 1,
+            "board_caption": "Slashing penalizes misbehavior",
+            "spoken_text": "Second question: in Proof of Stake, what penalty does a malicious validator face? The protocol enforces slashing, where a validator loses a portion—or even all—of their staked coins if they double‑sign, propose invalid blocks, or act dishonestly. This financial loss aligns incentives, making misbehavior economically irrational."
+          },
+          {
+            "id": "s9_seg3",
+            "slide_index": 8,
+            "segment_index": 2,
+            "cue": "celebrating",
+            "highlight_index": null,
+            "board_caption": "Ready for the quiz",
+            "spoken_text": "Great work, everyone! You’ve just navigated from the fundamentals of hashing to the nuances of consensus. Keep these concepts fresh, experiment with code, and you’ll be ready to design your own secure, decentralized applications. Let’s move on to the final quiz to cement your understanding."
+          }
+        ]
+      }
+    ],
+    "segments": [
+      {
+        "id": "s1_seg1",
+        "slide_index": 0,
+        "segment_index": 0,
+        "cue": "welcoming",
+        "highlight_index": 0,
+        "board_caption": "Trust without a central boss",
+        "spoken_text": "Good morning, everyone! Welcome to our fast‑paced dive into crypto fundamentals. Imagine a world where strangers can exchange value without ever meeting a bank or a trusted third party. That’s the promise of distributed systems, and today we’ll unpack how cryptography and clever protocols make that possible. Keep your curiosity switched on, because every concept we explore builds the bridge from simple hashes all the way to full consensus across untrusted nodes."
+      },
+      {
+        "id": "s1_seg2",
+        "slide_index": 0,
+        "segment_index": 1,
+        "cue": "excited",
+        "highlight_index": 1,
+        "board_caption": "Consensus among strangers",
+        "spoken_text": "Our guiding question is: how do we achieve agreement among participants who don’t trust each other? Think of a bustling marketplace where each vendor writes down every sale in a ledger, yet no single vendor controls the book. Through cryptographic proofs and economic incentives, the network collectively decides which version of the ledger is the true one. Over the next ten minutes we’ll see the mechanics, the trade‑offs, and the real‑world analogies that make this magic work."
+      },
+      {
+        "id": "s2_seg1",
+        "slide_index": 1,
+        "segment_index": 0,
+        "cue": "welcoming",
+        "highlight_index": 0,
+        "board_caption": "Hashes keep data honest",
+        "spoken_text": "First, we’ll explore cryptographic hashes. Picture a fingerprint that uniquely identifies a document; if even a single pixel changes, the fingerprint completely changes. This property guarantees data integrity and immutability in a distributed ledger, because anyone can recompute the hash and instantly detect tampering."
+      },
+      {
+        "id": "s2_seg2",
+        "slide_index": 1,
+        "segment_index": 1,
+        "cue": "explaining",
+        "highlight_index": 1,
+        "board_caption": "Keys lock and unlock",
+        "spoken_text": "Next, we’ll differentiate symmetric and asymmetric encryption. In symmetric schemes the same secret key encrypts and decrypts, which works great for closed groups. Asymmetric cryptography, however, gives each participant a public key that anyone can use to encrypt or verify, and a private key that only the owner can decrypt or sign. This public‑key model is the backbone of secure identity without sharing secrets over the internet."
+      },
+      {
+        "id": "s2_seg3",
+        "slide_index": 1,
+        "segment_index": 2,
+        "cue": "pointing",
+        "highlight_index": 2,
+        "board_caption": "Signatures prove you sent it",
+        "spoken_text": "Then we’ll dive into digital signatures. When you sign a transaction with your private key, you produce a mathematical proof that only you could have generated. The network uses your public key to verify that proof, ensuring authenticity and non‑repudiation—meaning you cannot later deny having sent the transaction."
+      },
+      {
+        "id": "s2_seg4",
+        "slide_index": 1,
+        "segment_index": 3,
+        "cue": "thinking",
+        "highlight_index": 3,
+        "board_caption": "PoW vs PoS trade‑offs",
+        "spoken_text": "Finally, we’ll compare Proof of Work and Proof of Stake consensus algorithms. PoW relies on computational puzzles that consume energy, while PoS selects validators based on the amount of cryptocurrency they lock up. We’ll analyze the security, energy, and decentralization trade‑offs of each approach, giving you the insight to choose the right tool for a given application."
+      },
+      {
+        "id": "s3_seg1",
+        "slide_index": 2,
+        "segment_index": 0,
+        "cue": "explaining",
+        "highlight_index": 0,
+        "board_caption": "Hash = digital fingerprint",
+        "spoken_text": "Let’s start with cryptographic hashing. SHA‑256 takes any input—whether a short string or a massive file—and produces a fixed 256‑bit output. It’s deterministic, fast, and collision‑resistant, meaning two different inputs will almost never share the same hash. This one‑way function acts like a digital fingerprint; any tiny change in the input, even flipping a single bit, results in a completely different hash, which is why hashes are perfect for verifying data integrity across a distributed ledger."
+      },
+      {
+        "id": "s3_seg2",
+        "slide_index": 2,
+        "segment_index": 1,
+        "cue": "pointing",
+        "highlight_index": 1,
+        "board_caption": "Public key = mailbox",
+        "spoken_text": "Now, asymmetric cryptography introduces a public‑private key pair. Think of the public key as an open mailbox where anyone can drop a sealed letter, while the private key is the unique key that opens the mailbox. The public key can encrypt data or verify a signature, but only the holder of the private key can decrypt or create a signature. This separation lets us establish secure communication and identity without ever transmitting the secret over an insecure channel."
+      },
+      {
+        "id": "s3_seg3",
+        "slide_index": 2,
+        "segment_index": 2,
+        "cue": "thinking",
+        "highlight_index": 2,
+        "board_caption": "Consensus = voting",
+        "spoken_text": "Finally, consensus mechanisms let a network of independent nodes agree on a single history. Whether through Proof of Work’s computational race or Proof of Stake’s economic stake, the protocol makes it prohibitively expensive for an attacker to rewrite history. In essence, consensus is a sophisticated voting system where the cost of cheating outweighs any potential gain, thereby solving the classic Byzantine Generals’ Problem in a decentralized setting."
+      },
+      {
+        "id": "s4_seg1",
+        "slide_index": 3,
+        "segment_index": 0,
+        "cue": "explaining",
+        "highlight_index": 0,
+        "board_caption": "Sign the transaction",
+        "spoken_text": "Step one: a user creates a transaction and signs it with their private key. The signature is a cryptographic proof that the owner authorized the transfer, similar to signing a check with a unique ink that only the account holder can produce. This signature binds the transaction data to the user’s identity without revealing the private key itself."
+      },
+      {
+        "id": "s4_seg2",
+        "slide_index": 3,
+        "segment_index": 1,
+        "cue": "pointing",
+        "highlight_index": 1,
+        "board_caption": "Network checks signature",
+        "spoken_text": "Step two: the transaction is broadcast to the peer‑to‑peer network. Each node receives the data, extracts the public key, and verifies the signature. Nodes also confirm that the sender’s account has sufficient balance. If any check fails, the transaction is discarded, ensuring that only valid, authorized moves make it forward."
+      },
+      {
+        "id": "s4_seg3",
+        "slide_index": 3,
+        "segment_index": 2,
+        "cue": "thinking",
+        "highlight_index": 2,
+        "board_caption": "Miner builds a block",
+        "spoken_text": "Step three: a miner or validator collects a batch of verified transactions and assembles them into a candidate block. The block header includes the hash of the previous block, linking them together like a chain of interlocked rings. This structure guarantees that altering any earlier block would break the hash links, making tampering evident."
+      },
+      {
+        "id": "s4_seg4",
+        "slide_index": 3,
+        "segment_index": 3,
+        "cue": "dramatic",
+        "highlight_index": 3,
+        "board_caption": "Consensus locks the block",
+        "spoken_text": "Step four: the network reaches consensus on the candidate block. In Proof of Work, miners race to solve a hash puzzle; the first to succeed broadcasts the solution, and the rest accept the block. In Proof of Stake, a validator is randomly selected based on stake, proposes the block, and others attest to it. Once the block is committed, it becomes immutable, cementing the transaction history."
+      },
+      {
+        "id": "s5_seg1",
+        "slide_index": 4,
+        "segment_index": 0,
+        "cue": "welcoming",
+        "highlight_index": 0,
+        "board_caption": "Alice wants to pay Bob",
+        "spoken_text": "Let’s walk through a concrete example. Alice wants to send one Bitcoin to Bob. She starts by constructing a transaction that specifies the amount, the recipient address, and a reference to her unspent outputs. This raw data is then fed into her private key to generate a digital signature using the Elliptic Curve Digital Signature Algorithm, or ECDSA."
+      },
+      {
+        "id": "s5_seg2",
+        "slide_index": 4,
+        "segment_index": 1,
+        "cue": "explaining",
+        "highlight_index": 1,
+        "board_caption": "Private key creates signature",
+        "spoken_text": "Using her private key, Alice signs the transaction data. The resulting signature is a unique string that can only be produced by someone who knows the private key. Even if an attacker sees the signature and the transaction, they cannot reverse‑engineer the private key because ECDSA is mathematically one‑way. This signature travels with the transaction to the network."
+      },
+      {
+        "id": "s5_seg3",
+        "slide_index": 4,
+        "segment_index": 2,
+        "cue": "pointing",
+        "highlight_index": 2,
+        "board_caption": "Public key checks authenticity",
+        "spoken_text": "When Bob’s node—or any other validator—receives the transaction, it extracts Alice’s public key from the address and runs the verification algorithm. If the public key successfully validates the signature against the transaction data, the network is convinced that Alice indeed authorized the transfer, all without ever exposing her secret key."
+      },
+      {
+        "id": "s5_seg4",
+        "slide_index": 4,
+        "segment_index": 3,
+        "cue": "thinking",
+        "highlight_index": 3,
+        "board_caption": "Hash IDs the transaction",
+        "spoken_text": "Finally, the transaction data is hashed with SHA‑256, producing a unique identifier that will later be placed in the block’s Merkle tree. This hash serves as a concise fingerprint for the transaction, allowing the block to reference it efficiently and enabling quick integrity checks. If anyone tries to alter the transaction, the hash changes, breaking the Merkle root and alerting the network."
+      },
+      {
+        "id": "s6_seg1",
+        "slide_index": 5,
+        "segment_index": 0,
+        "cue": "explaining",
+        "highlight_index": 0,
+        "board_caption": "Security: compute vs stake",
+        "spoken_text": "Let’s compare Proof of Work and Proof of Stake along the security dimension. PoW relies on massive computational power; an attacker would need to control over half of the network’s hash rate, which translates into expensive hardware and electricity. PoS, on the other hand, ties security to economic stake—an attacker must acquire more than 50 % of the total token supply, which is financially prohibitive for large, liquid markets."
+      },
+      {
+        "id": "s6_seg2",
+        "slide_index": 5,
+        "segment_index": 1,
+        "cue": "pointing",
+        "highlight_index": 1,
+        "board_caption": "Energy use differs",
+        "spoken_text": "Energy efficiency is the next stark contrast. PoW mining consumes gigawatts of electricity worldwide, comparable to the power usage of a small country, because miners continuously solve cryptographic puzzles. PoS eliminates that intensive computation; validators are chosen based on the amount of cryptocurrency they lock up, resulting in orders of magnitude lower energy consumption, making PoS far more sustainable for large‑scale deployments."
+      },
+      {
+        "id": "s6_seg3",
+        "slide_index": 5,
+        "segment_index": 2,
+        "cue": "thinking",
+        "highlight_index": 2,
+        "board_caption": "Who controls the network?",
+        "spoken_text": "Decentralization also diverges. PoW’s barrier to entry is hardware cost, which can be mitigated by commodity GPUs or ASICs, allowing a broad set of participants. PoS can inadvertently centralize power among large token holders, because the more coins you stake, the higher your chance of being selected to propose blocks. This creates a tension between economic influence and network openness."
+      },
+      {
+        "id": "s6_seg4",
+        "slide_index": 5,
+        "segment_index": 3,
+        "cue": "celebrating",
+        "highlight_index": 3,
+        "board_caption": "Choosing the right tool",
+        "spoken_text": "Finally, consider the best‑fit use case. PoW shines where maximum security and censorship resistance are paramount, such as Bitcoin’s store‑of‑value role. PoS excels where scalability, faster finality, and lower operational costs matter, making it attractive for smart‑contract platforms and enterprise blockchains. Understanding these trade‑offs lets you match the consensus mechanism to the problem you’re solving."
+      },
+      {
+        "id": "s7_seg1",
+        "slide_index": 6,
+        "segment_index": 0,
+        "cue": "dramatic",
+        "highlight_index": 0,
+        "board_caption": "Old hashes are broken",
+        "spoken_text": "A frequent mistake is using outdated hash functions like MD5 or SHA‑1. Both have known collision attacks, meaning an adversary can craft two different inputs that produce the same hash, breaking the integrity guarantee. The fix is simple: always adopt SHA‑256 or stronger algorithms such as SHA‑3 for any blockchain‑related hashing, ensuring collision resistance and future‑proof security."
+      },
+      {
+        "id": "s7_seg2",
+        "slide_index": 6,
+        "segment_index": 1,
+        "cue": "explaining",
+        "highlight_index": 1,
+        "board_caption": "Never hardcode keys",
+        "spoken_text": "Another dangerous practice is storing private keys directly in source code or configuration files. Hard‑coded keys are trivially extracted by reverse engineering or insider threats, compromising the entire system. Instead, use Hardware Security Modules, secure enclaves, or dedicated key‑management services that keep keys isolated, encrypted, and accessible only through controlled APIs."
+      },
+      {
+        "id": "s7_seg3",
+        "slide_index": 6,
+        "segment_index": 2,
+        "cue": "pointing",
+        "highlight_index": 2,
+        "board_caption": "Watch for centralization",
+        "spoken_text": "Finally, ignoring 51 % attack vectors can be fatal. Even a seemingly secure network can become vulnerable if mining power or stake concentrates in the hands of a few entities. The remedy is continuous monitoring of hash‑rate distribution for PoW or stake distribution for PoS, and implementing governance or incentive mechanisms that discourage excessive centralization."
+      },
+      {
+        "id": "s8_seg1",
+        "slide_index": 7,
+        "segment_index": 0,
+        "cue": "celebrating",
+        "highlight_index": 0,
+        "board_caption": "Hashes lock the chain",
+        "spoken_text": "Remember, cryptographic hash functions give us immutable fingerprints that link each block to its predecessor. This chaining makes any attempt to rewrite history immediately visible, because a single altered transaction changes the block’s hash and all downstream hashes."
+      },
+      {
+        "id": "s8_seg2",
+        "slide_index": 7,
+        "segment_index": 1,
+        "cue": "explaining",
+        "highlight_index": 1,
+        "board_caption": "Keys give identity",
+        "spoken_text": "Asymmetric cryptography provides each participant with a unique public‑private key pair, enabling secure identity verification and confidential communication without ever sharing secrets over the network."
+      },
+      {
+        "id": "s8_seg3",
+        "slide_index": 7,
+        "segment_index": 2,
+        "cue": "pointing",
+        "highlight_index": 2,
+        "board_caption": "Signatures prove you",
+        "spoken_text": "Digital signatures bind a transaction to its creator, offering authenticity and non‑repudiation. The network can verify the signature with the public key, ensuring that only the rightful owner could have issued the transaction."
+      },
+      {
+        "id": "s8_seg4",
+        "slide_index": 7,
+        "segment_index": 3,
+        "cue": "thinking",
+        "highlight_index": 3,
+        "board_caption": "Consensus trades energy or capital",
+        "spoken_text": "Consensus mechanisms resolve the Byzantine Generals’ Problem by making attacks economically or computationally infeasible. Proof of Work trades energy for security, while Proof of Stake trades capital for the same goal, each with distinct implications for scalability, decentralization, and sustainability."
+      },
+      {
+        "id": "s9_seg1",
+        "slide_index": 8,
+        "segment_index": 0,
+        "cue": "thinking",
+        "highlight_index": 0,
+        "board_caption": "Bit flip ripples",
+        "spoken_text": "First question: why does flipping a single bit in a transaction cause the entire block hash to change? The answer lies in the avalanche effect of cryptographic hash functions—tiny input changes produce completely different outputs, ensuring that any tampering propagates through the Merkle root and the block header, instantly breaking the chain’s integrity."
+      },
+      {
+        "id": "s9_seg2",
+        "slide_index": 8,
+        "segment_index": 1,
+        "cue": "explaining",
+        "highlight_index": 1,
+        "board_caption": "Slashing penalizes misbehavior",
+        "spoken_text": "Second question: in Proof of Stake, what penalty does a malicious validator face? The protocol enforces slashing, where a validator loses a portion—or even all—of their staked coins if they double‑sign, propose invalid blocks, or act dishonestly. This financial loss aligns incentives, making misbehavior economically irrational."
+      },
+      {
+        "id": "s9_seg3",
+        "slide_index": 8,
+        "segment_index": 2,
+        "cue": "celebrating",
+        "highlight_index": null,
+        "board_caption": "Ready for the quiz",
+        "spoken_text": "Great work, everyone! You’ve just navigated from the fundamentals of hashing to the nuances of consensus. Keep these concepts fresh, experiment with code, and you’ll be ready to design your own secure, decentralized applications. Let’s move on to the final quiz to cement your understanding."
+      }
+    ],
+    "total_words": 1731,
+    "estimated_minutes": 12
+  },
+  "quiz": [
+    {
+      "id": 1,
+      "question": "Which property of a cryptographic hash function is most critical for ensuring that a blockchain block cannot be altered after it is added to the chain?",
+      "options": [
+        "Deterministic output",
+        "Collision resistance",
+        "Preimage resistance",
+        "All of the above"
+      ],
+      "correct_index": 1,
+      "explanation": "Collision resistance guarantees that two different inputs cannot produce the same hash, preventing tampering; deterministic output and preimage resistance are also important but collision resistance is the key property for immutability."
+    },
+    {
+      "id": 2,
+      "question": "In the context of blockchain, which statement best distinguishes symmetric encryption from asymmetric encryption?",
+      "options": [
+        "Symmetric encryption uses a single key for both encryption and decryption, whereas asymmetric encryption uses a key pair.",
+        "Symmetric encryption uses a key pair, whereas asymmetric encryption uses a single key.",
+        "Asymmetric encryption uses a single key for both encryption and decryption.",
+        "Symmetric encryption uses a key pair and asymmetric encryption uses a key pair."
+      ],
+      "correct_index": 0,
+      "explanation": "Symmetric encryption relies on one shared secret key; asymmetric encryption relies on a public/private key pair, which is essential for public‑key cryptography in blockchains."
+    },
+    {
+      "id": 3,
+      "question": "What is the primary role of a digital signature in a blockchain transaction?",
+      "options": [
+        "Encrypting the transaction data so only the recipient can read it.",
+        "Signing the transaction hash with the sender’s private key so anyone can verify it with the sender’s public key.",
+        "Encrypting the transaction with the recipient’s public key so only the recipient can decrypt it.",
+        "Signing the transaction with the recipient’s private key so the sender can verify it."
+      ],
+      "correct_index": 1,
+      "explanation": "A digital signature signs the transaction hash with the sender’s private key; verifiers use the sender’s public key to confirm authenticity. Encryption is unrelated to signature."
+    },
+    {
+      "id": 4,
+      "question": "Which trade‑off best describes the difference between Proof of Work (PoW) and Proof of Stake (PoS) consensus mechanisms?",
+      "options": [
+        "PoW consumes less energy but is less secure than PoS.",
+        "PoS consumes more energy but is more secure than PoW.",
+        "PoW consumes more energy but offers stronger security against double‑spending.",
+        "PoS consumes less energy but is vulnerable to stake centralization."
+      ],
+      "correct_index": 2,
+      "explanation": "PoW requires massive computational work, consuming energy, but provides robust security; PoS uses stake, consuming less energy but can suffer from centralization."
+    },
+    {
+      "id": 5,
+      "question": "Which set of components is essential for a distributed ledger to mitigate the Byzantine Generals’ Problem?",
+      "options": [
+        "Nodes, blocks, hash, consensus algorithm; they ensure all nodes agree on the state.",
+        "Nodes, encryption, signature, ledger; they prevent tampering.",
+        "Blocks, miners, PoW, ledger; they prevent double‑spending.",
+        "Nodes, smart contracts, oracles, ledger; they prevent external manipulation."
+      ],
+      "correct_index": 0,
+      "explanation": "A distributed ledger relies on nodes, blocks, cryptographic hashes, and a consensus algorithm to reach agreement and prevent Byzantine failures; the other options miss key elements."
+    }
+  ],
+  "files": {
+    "pptx": "Lecture_Package.pptx",
+    "script": "Speaker_Script.txt",
+    "quiz": "Quiz.txt"
+  }
+}

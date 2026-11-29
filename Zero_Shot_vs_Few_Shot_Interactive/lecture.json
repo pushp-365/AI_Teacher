@@ -1,0 +1,949 @@
+{
+  "project_id": "Zero_Shot_vs_Few_Shot_Interactive",
+  "created_at": "2026-11-26T05:32:50.841877+00:00",
+  "topic_data": {
+    "topic": "Zero-shot vs Few-shot Prompting: Mastering Context in AI",
+    "duration": "20 minutes",
+    "audience_level": "Intermediate",
+    "teaching_style": "Bollywood Cinematic Analogy",
+    "slide_count": 9,
+    "key_goals": [
+      "Contrast zero-shot and few-shot prompting with a side-by-side comparison table",
+      "Create clear zero-shot prompts using concise instructions and model priors",
+      "Build effective few-shot prompts by selecting and formatting exemplar cases",
+      "Identify common prompting pitfalls and know when to switch strategies"
+    ]
+  },
+  "slides": [
+    {
+      "layout": "cover",
+      "title": "Zero-shot vs Few-shot Prompting: Mastering Context in AI",
+      "subtitle": "From Silent Monologues to Guided Dialogues: Precision Engineering for LLMs",
+      "tagline": "Intermediate • 20 Minutes",
+      "key_highlight": "Why does the AI need a script, or just a hint?",
+      "speaker_notes": "Welcome, class. Today we are not just writing prompts; we are directing a performance. We will explore how the amount of context you provide changes the AI's behavior from a guess to a precise execution.",
+      "slide_index": 0,
+      "bullets": [
+        "From Silent Monologues to Guided Dialogues: Precision Engineering for LLMs",
+        "Why does the AI need a script, or just a hint?"
+      ]
+    },
+    {
+      "layout": "objectives",
+      "title": "What You Will Master Today",
+      "subtitle": "Clear learning roadmap for this session",
+      "bullets": [
+        "Contrast zero-shot and few-shot prompting with a side-by-side comparison table",
+        "Create clear zero-shot prompts using concise instructions and model priors",
+        "Build effective few-shot prompts by selecting and formatting exemplar cases",
+        "Identify common prompting pitfalls and know when to switch strategies"
+      ],
+      "callout": "Mastering context is the difference between a generic response and a tailored solution that saves hours of debugging.",
+      "speaker_notes": "By the end of this 20-minute session, you will have a decision framework for choosing between zero-shot and few-shot approaches based on task complexity and model capability.",
+      "slide_index": 1
+    },
+    {
+      "layout": "concept",
+      "title": "Core Foundations & Mental Model",
+      "subtitle": "Breaking down the building blocks",
+      "summary": "Prompting is about managing the model's attention and prior knowledge through structured input.",
+      "cards": [
+        {
+          "tag": "PILLAR 1",
+          "heading": "Zero-Shot (The Instinct)",
+          "body": "Relies entirely on the model's pre-trained weights. You give the task directly without examples. It works when the task is common and the model has strong internal priors for that specific domain."
+        },
+        {
+          "tag": "PILLAR 2",
+          "heading": "Few-Shot (The Rehearsal)",
+          "body": "Provides 2-5 input-output pairs to demonstrate the desired format, tone, or logic. This 'in-context learning' guides the model to mimic the pattern, reducing ambiguity and improving consistency."
+        },
+        {
+          "tag": "PILLAR 3",
+          "heading": "Context Window",
+          "body": "The limited memory of the model. Few-shot examples consume tokens, reducing space for the actual user query. You must balance the number of examples against the complexity of the new input."
+        }
+      ],
+      "callout": "Zero-shot is a dare; Few-shot is a tutorial. Choose based on how well the model already knows the trick.",
+      "speaker_notes": "Think of Zero-shot as asking an actor to improvise a scene based on their training. Few-shot is handing them a script with three previous scenes to mimic the style. The context window is the stage size.",
+      "slide_index": 2,
+      "bullets": [
+        "Zero-Shot (The Instinct): Relies entirely on the model's pre-trained weights. You give the task directly without examples. It works when the task is common and the model has strong internal priors for that specific domain.",
+        "Few-Shot (The Rehearsal): Provides 2-5 input-output pairs to demonstrate the desired format, tone, or logic. This 'in-context learning' guides the model to mimic the pattern, reducing ambiguity and improving consistency.",
+        "Context Window: The limited memory of the model. Few-shot examples consume tokens, reducing space for the actual user query. You must balance the number of examples against the complexity of the new input."
+      ]
+    },
+    {
+      "layout": "flow",
+      "title": "How It Works Step-by-Step",
+      "subtitle": "End-to-end execution pipeline",
+      "steps": [
+        {
+          "title": "1. Assess Task Complexity",
+          "description": "Determine if the task is standard or requires specific formatting.",
+          "detail": "Standard: 'Summarize this.' Complex: 'Extract JSON with specific keys.'"
+        },
+        {
+          "title": "2. Select Strategy",
+          "description": "Choose Zero-shot for common tasks, Few-shot for niche formats.",
+          "detail": "If the model fails Zero-shot twice, switch to Few-shot immediately."
+        },
+        {
+          "title": "3. Craft the Prompt",
+          "description": "Write clear instructions or select diverse, high-quality examples.",
+          "detail": "For Few-shot, ensure examples cover edge cases and vary in length."
+        },
+        {
+          "title": "4. Iterate & Refine",
+          "description": "Test the output and adjust examples or instructions.",
+          "detail": "If output drifts, add a 'negative example' or clarify constraints."
+        }
+      ],
+      "callout": "The bottleneck is often not the model's intelligence, but the clarity of your context.",
+      "speaker_notes": "This is your workflow. Start simple. If the model misses the mark, don't just repeat the prompt; change the strategy by adding examples.",
+      "slide_index": 3,
+      "bullets": [
+        "1. Assess Task Complexity: Determine if the task is standard or requires specific formatting.",
+        "2. Select Strategy: Choose Zero-shot for common tasks, Few-shot for niche formats.",
+        "3. Craft the Prompt: Write clear instructions or select diverse, high-quality examples.",
+        "4. Iterate & Refine: Test the output and adjust examples or instructions."
+      ]
+    },
+    {
+      "layout": "worked_example",
+      "title": "Worked Example in Action",
+      "subtitle": "Walking through a real scenario line by line",
+      "scenario": "Classify customer support emails into 'Urgent', 'Standard', or 'Spam' with a specific JSON output format.",
+      "code_or_example": "Zero-Shot Attempt:\n\"Classify this email: 'My server is down, need help now.'\nOutput JSON: {\"category\": \"...\"}\"\n\nFew-Shot Attempt:\n\"Classify emails. Examples:\n1. Input: 'Hello, when is my order?' Output: {\"category\": \"Standard\"}\n2. Input: 'URGENT: Database crash!' Output: {\"category\": \"Urgent\"}\n3. Input: 'Buy cheap meds here.' Output: {\"category\": \"Spam\"}\n\nNew Input: 'My server is down, need help now.'\nOutput JSON:\"",
+      "walkthrough": [
+        "Zero-shot relies on the model knowing 'server down' equals 'Urgent', but it might output plain text instead of JSON.",
+        "Few-shot explicitly shows the JSON structure and the mapping of keywords to categories, anchoring the format.",
+        "The Few-shot output is consistent, correctly formatted JSON, reducing downstream parsing errors."
+      ],
+      "speaker_notes": "Notice how the Zero-shot prompt is short but risky. The Few-shot prompt is longer but deterministic. The examples act as a template for both content and structure.",
+      "slide_index": 4,
+      "bullets": [
+        "Classify customer support emails into 'Urgent', 'Standard', or 'Spam' with a specific JSON output format.",
+        "Zero-shot relies on the model knowing 'server down' equals 'Urgent', but it might output plain text instead of JSON.",
+        "Few-shot explicitly shows the JSON structure and the mapping of keywords to categories, anchoring the format.",
+        "The Few-shot output is consistent, correctly formatted JSON, reducing downstream parsing errors."
+      ]
+    },
+    {
+      "layout": "comparison",
+      "title": "Side-by-Side Comparison & Trade-Offs",
+      "subtitle": "Choosing the right approach for the job",
+      "headers": [
+        "Dimension",
+        "Zero-Shot",
+        "Few-Shot"
+      ],
+      "rows": [
+        [
+          "Token Cost",
+          "Low (Instructions only)",
+          "High (Examples + Instructions)"
+        ],
+        [
+          "Consistency",
+          "Variable (Depends on priors)",
+          "High (Pattern matching)"
+        ],
+        [
+          "Setup Time",
+          "Minimal (Write once)",
+          "Moderate (Curate examples)"
+        ],
+        [
+          "Best For",
+          "General Q&A, Simple Summaries",
+          "Structured Data, Tone Matching"
+        ]
+      ],
+      "takeaway": "Use Zero-shot for speed and cost; use Few-shot for precision and format control.",
+      "speaker_notes": "This table is your cheat sheet. If you are processing millions of simple queries, Zero-shot saves money. If you are building a critical business logic pipeline, Few-shot saves you from bugs.",
+      "slide_index": 5,
+      "bullets": [
+        "Token Cost | Low (Instructions only) | High (Examples + Instructions)",
+        "Consistency | Variable (Depends on priors) | High (Pattern matching)",
+        "Setup Time | Minimal (Write once) | Moderate (Curate examples)",
+        "Best For | General Q&A, Simple Summaries | Structured Data, Tone Matching"
+      ]
+    },
+    {
+      "layout": "pitfalls",
+      "title": "Common Pitfalls & How to Fix Them",
+      "subtitle": "Avoiding traps beginners and practitioners hit",
+      "mistakes": [
+        {
+          "mistake": "Poor Example Selection",
+          "why_it_fails": "Using similar examples leads to overfitting; the model fails on edge cases.",
+          "fix": "Select diverse examples that cover different lengths, tones, and edge cases."
+        },
+        {
+          "mistake": "Instruction-Example Conflict",
+          "why_it_fails": "The text instruction says one thing, but the examples demonstrate another.",
+          "fix": "Ensure the examples strictly follow the stated rules; remove contradictory examples."
+        },
+        {
+          "mistake": "Ignoring Token Limits",
+          "why_it_fails": "Too many examples push the user query out of the context window.",
+          "fix": "Limit to 3-5 high-quality examples; truncate long examples if necessary."
+        }
+      ],
+      "speaker_notes": "The most common mistake is thinking 'more examples is better.' It is not. Quality and diversity matter more than quantity. Also, always check if your examples actually follow your instructions.",
+      "slide_index": 6,
+      "bullets": [
+        "Poor Example Selection -> Fix: Select diverse examples that cover different lengths, tones, and edge cases.",
+        "Instruction-Example Conflict -> Fix: Ensure the examples strictly follow the stated rules; remove contradictory examples.",
+        "Ignoring Token Limits -> Fix: Limit to 3-5 high-quality examples; truncate long examples if necessary."
+      ]
+    },
+    {
+      "layout": "recap",
+      "title": "Key Takeaways & Next Steps",
+      "subtitle": "Consolidating what we learned",
+      "takeaways": [
+        "Zero-shot leverages model priors for speed and low cost.",
+        "Few-shot uses in-context learning for precision and format control.",
+        "Example quality and diversity are critical for Few-shot success.",
+        "Always monitor token usage to avoid context window overflow."
+      ],
+      "next_steps": "Take a recent Zero-shot prompt that failed, convert it to Few-shot with 3 examples, and compare the outputs.",
+      "speaker_notes": "Your homework is practical. Find a prompt that didn't work well last week. Add three examples. See the difference. That is the power of context.",
+      "slide_index": 7,
+      "bullets": [
+        "Zero-shot leverages model priors for speed and low cost.",
+        "Few-shot uses in-context learning for precision and format control.",
+        "Example quality and diversity are critical for Few-shot success.",
+        "Always monitor token usage to avoid context window overflow."
+      ]
+    },
+    {
+      "layout": "knowledge_check",
+      "title": "Quick Classroom Check-In",
+      "subtitle": "Test your intuition before the final quiz",
+      "questions": [
+        {
+          "question": "When should you switch from Zero-shot to Few-shot?",
+          "answer_hint": "When the output format is inconsistent or the model misses specific nuances despite clear instructions."
+        },
+        {
+          "question": "What is the primary risk of using too many Few-shot examples?",
+          "answer_hint": "Exceeding the context window, which truncates the user's actual query or instructions."
+        }
+      ],
+      "speaker_notes": "Let's do a quick show of hands. Who has ever had a model ignore their formatting instructions? That's when you need Few-shot. Who has run out of tokens? That's the cost of Few-shot.",
+      "slide_index": 8,
+      "bullets": [
+        "When should you switch from Zero-shot to Few-shot?",
+        "What is the primary risk of using too many Few-shot examples?"
+      ]
+    }
+  ],
+  "script": {
+    "slides": [
+      {
+        "slide_index": 0,
+        "title": "Zero-shot vs Few-shot Prompting: Mastering Context in AI",
+        "segments": [
+          {
+            "id": "s1_seg1",
+            "slide_index": 0,
+            "segment_index": 0,
+            "cue": "welcoming",
+            "highlight_index": 0,
+            "board_caption": "AI needs a script",
+            "spoken_text": "Welcome, dear learners, to our Bollywood‑style showcase of prompting. Imagine the AI as a star on a silent film set—no dialogue, just a lone expression. In a zero‑shot scene we hand the model only a title card, expecting it to act on instinct. This is like asking the hero to deliver a punchline without a script, relying purely on his training. Today we will see how that silent monologue transforms into a full‑blown dialogue when we give the model a hint or a few rehearsed lines."
+          },
+          {
+            "id": "s1_seg2",
+            "slide_index": 0,
+            "segment_index": 1,
+            "cue": "explaining",
+            "highlight_index": 1,
+            "board_caption": "Hint vs full script",
+            "spoken_text": "Why does the AI need a script, or just a hint? Think of a director whispering a cue to the actor. A hint nudges the model toward the right genre, while a full script—few‑shot examples—shows exactly how the scene should unfold. The difference decides whether we get a generic response or a perfectly timed performance. As we move through the slides, you’ll learn when a simple cue suffices and when you must hand over the entire screenplay."
+          }
+        ]
+      },
+      {
+        "slide_index": 1,
+        "title": "What You Will Master Today",
+        "segments": [
+          {
+            "id": "s2_seg1",
+            "slide_index": 1,
+            "segment_index": 0,
+            "cue": "welcoming",
+            "highlight_index": 0,
+            "board_caption": "Zero vs Few at a glance",
+            "spoken_text": "Our first learning objective is to contrast zero‑shot and few‑shot prompting side by side. Picture two dance numbers: one where the dancer improvises to a familiar beat, the other where she follows a choreographed routine. We will lay out a comparison table that makes the strengths and weaknesses of each approach crystal clear, so you can pick the right style for any AI task."
+          },
+          {
+            "id": "s2_seg2",
+            "slide_index": 1,
+            "segment_index": 1,
+            "cue": "explaining",
+            "highlight_index": 1,
+            "board_caption": "Craft zero‑shot prompts",
+            "spoken_text": "Next, we will master the art of crafting zero‑shot prompts. This is like giving the model a concise direction—‘Summarize this paragraph’—and trusting its internal priors to deliver. You will learn how to phrase instructions so the model’s instincts kick in, saving tokens and time while still achieving accurate results."
+          },
+          {
+            "id": "s2_seg3",
+            "slide_index": 1,
+            "segment_index": 2,
+            "cue": "pointing",
+            "highlight_index": 2,
+            "board_caption": "Design few‑shot examples",
+            "spoken_text": "Then we dive into building effective few‑shot prompts. Think of it as showing the actor a few rehearsal clips before the final take. Selecting the right examples, formatting them cleanly, and highlighting the desired tone are the keys to guiding the model’s in‑context learning, reducing ambiguity and boosting consistency."
+          },
+          {
+            "id": "s2_seg4",
+            "slide_index": 1,
+            "segment_index": 3,
+            "cue": "excited",
+            "highlight_index": 3,
+            "board_caption": "Avoid common traps",
+            "spoken_text": "Finally, we will identify common pitfalls and know when to switch strategies. Just as a director spots a misstep on set, you will learn to recognize over‑fitting examples, contradictory instructions, and token‑budget overruns, and how to correct them before the curtain falls."
+          }
+        ]
+      },
+      {
+        "slide_index": 2,
+        "title": "Core Foundations & Mental Model",
+        "segments": [
+          {
+            "id": "s3_seg1",
+            "slide_index": 2,
+            "segment_index": 0,
+            "cue": "explaining",
+            "highlight_index": 0,
+            "board_caption": "Zero‑shot: Instinct",
+            "spoken_text": "Zero‑shot prompting is the instinctive hero of our story. The model relies entirely on its pre‑trained weights, so you give the task directly without any examples. It works best when the task is common and the model already has strong internal priors, much like a seasoned actor delivering a classic line without rehearsal."
+          },
+          {
+            "id": "s3_seg2",
+            "slide_index": 2,
+            "segment_index": 1,
+            "cue": "explaining",
+            "highlight_index": 1,
+            "board_caption": "Few‑shot: Rehearsal",
+            "spoken_text": "Few‑shot prompting is the rehearsal session before the big performance. By providing two to five input‑output pairs, you show the model the exact format, tone, or logic you expect. This in‑context learning acts like a choreographer guiding the dancer, reducing ambiguity and ensuring the output follows the pattern you demonstrated."
+          },
+          {
+            "id": "s3_seg3",
+            "slide_index": 2,
+            "segment_index": 2,
+            "cue": "explaining",
+            "highlight_index": 2,
+            "board_caption": "Context window limits",
+            "spoken_text": "The context window is the stage size. Every token you feed—whether instructions or examples—occupies space on the stage. Few‑shot examples consume tokens, leaving less room for the actual user query. Balancing the number of examples against the complexity of the new input is essential, just as a director must fit all actors onto a limited set."
+          },
+          {
+            "id": "s3_seg4",
+            "slide_index": 2,
+            "segment_index": 3,
+            "cue": "thinking",
+            "highlight_index": null,
+            "board_caption": "Manage attention",
+            "spoken_text": "Think of prompting as managing the model’s attention and prior knowledge through structured input. By aligning the script with the model’s memory limits, you ensure the star stays focused on the right role, delivering a performance that feels both natural and precisely directed."
+          }
+        ]
+      },
+      {
+        "slide_index": 3,
+        "title": "How It Works Step-by-Step",
+        "segments": [
+          {
+            "id": "s4_seg1",
+            "slide_index": 3,
+            "segment_index": 0,
+            "cue": "pointing",
+            "highlight_index": 0,
+            "board_caption": "Assess complexity",
+            "spoken_text": "Step one: assess task complexity. Ask yourself whether the job is a simple monologue—like ‘Summarize this article’—or a complex choreography, such as extracting a JSON with specific keys. This assessment tells you how much guidance the model will need before it can shine."
+          },
+          {
+            "id": "s4_seg2",
+            "slide_index": 3,
+            "segment_index": 1,
+            "cue": "pointing",
+            "highlight_index": 1,
+            "board_caption": "Pick strategy",
+            "spoken_text": "Step two: select the strategy. If the task is standard, zero‑shot often suffices. For niche formats or strict output requirements, switch to few‑shot. A practical rule of thumb: if the model fails zero‑shot twice, move to few‑shot immediately, just as a director would add a rehearsal after two missed takes."
+          },
+          {
+            "id": "s4_seg3",
+            "slide_index": 3,
+            "segment_index": 2,
+            "cue": "pointing",
+            "highlight_index": 2,
+            "board_caption": "Craft prompt",
+            "spoken_text": "Step three: craft the prompt. Write crystal‑clear instructions or curate diverse, high‑quality examples. For few‑shot, ensure the examples cover edge cases, vary in length, and illustrate the exact output format. This is like giving the actor a script that includes both dramatic and comic scenes, preparing them for any twist."
+          },
+          {
+            "id": "s4_seg4",
+            "slide_index": 3,
+            "segment_index": 3,
+            "cue": "dramatic",
+            "highlight_index": 3,
+            "board_caption": "Iterate & refine",
+            "spoken_text": "Step four: iterate and refine. Test the output, observe drifts, and adjust the prompt. Adding a negative example or tightening constraints can steer the model back on track, much like a director calls for a retake to capture the perfect expression."
+          }
+        ]
+      },
+      {
+        "slide_index": 4,
+        "title": "Worked Example in Action",
+        "segments": [
+          {
+            "id": "s5_seg1",
+            "slide_index": 4,
+            "segment_index": 0,
+            "cue": "explaining",
+            "highlight_index": 0,
+            "board_caption": "Task description",
+            "spoken_text": "Our scenario is classifying customer support emails into Urgent, Standard, or Spam, and returning a JSON object. This mirrors a real‑world ticket routing system where downstream services expect a strict schema. The challenge is to make the model not only pick the right category but also format the answer exactly as JSON."
+          },
+          {
+            "id": "s5_seg2",
+            "slide_index": 4,
+            "segment_index": 1,
+            "cue": "explaining",
+            "highlight_index": 1,
+            "board_caption": "Zero‑shot attempt",
+            "spoken_text": "In a zero‑shot attempt we simply ask: ‘Classify this email: My server is down, need help now. Output JSON: {\"category\": \"...\"}’. The model may understand the urgency but often returns plain text or a malformed JSON, because it has to infer the structure without any example."
+          },
+          {
+            "id": "s5_seg3",
+            "slide_index": 4,
+            "segment_index": 2,
+            "cue": "explaining",
+            "highlight_index": 2,
+            "board_caption": "Few‑shot advantage",
+            "spoken_text": "With few‑shot we prepend three clear examples that map inputs to the desired JSON output. By showing the exact key‑value pair for each category, we anchor the format. The model now sees the pattern and is far more likely to emit a correctly structured JSON for the new email."
+          },
+          {
+            "id": "s5_seg4",
+            "slide_index": 4,
+            "segment_index": 3,
+            "cue": "celebrating",
+            "highlight_index": 3,
+            "board_caption": "Consistent JSON output",
+            "spoken_text": "The result is a consistent, correctly formatted JSON response that can be parsed without errors. This reduces downstream debugging time dramatically, just as a well‑rehearsed dance sequence eliminates the need for post‑production fixes."
+          }
+        ]
+      },
+      {
+        "slide_index": 5,
+        "title": "Side-by-Side Comparison & Trade-Offs",
+        "segments": [
+          {
+            "id": "s6_seg1",
+            "slide_index": 5,
+            "segment_index": 0,
+            "cue": "pointing",
+            "highlight_index": 0,
+            "board_caption": "Token cost trade",
+            "spoken_text": "Token cost is the budget of our production. Zero‑shot uses only instructions, keeping token usage low, while few‑shot adds examples, increasing the cost. Think of it as shooting a scene with minimal crew versus a full‑scale set with extras."
+          },
+          {
+            "id": "s6_seg2",
+            "slide_index": 5,
+            "segment_index": 1,
+            "cue": "pointing",
+            "highlight_index": 1,
+            "board_caption": "Consistency difference",
+            "spoken_text": "Consistency is the reliability of the performance. Zero‑shot can be variable because it depends on the model’s priors, whereas few‑shot offers high consistency by providing a concrete pattern, much like a choreographed routine that always looks the same."
+          },
+          {
+            "id": "s6_seg3",
+            "slide_index": 5,
+            "segment_index": 2,
+            "cue": "pointing",
+            "highlight_index": 2,
+            "board_caption": "Setup time",
+            "spoken_text": "Setup time reflects preparation effort. Zero‑shot requires a single line of instruction—minimal setup—while few‑shot demands curating and formatting examples, a moderate investment akin to rehearsing multiple takes."
+          },
+          {
+            "id": "s6_seg4",
+            "slide_index": 5,
+            "segment_index": 3,
+            "cue": "pointing",
+            "highlight_index": 3,
+            "board_caption": "Best use cases",
+            "spoken_text": "Best‑for scenarios guide your casting choices. Use zero‑shot for general Q&A or simple summaries, and few‑shot for structured data extraction, tone matching, or any task where format matters, just as you would cast a veteran actor for a nuanced role and a newcomer for a simple cameo."
+          }
+        ]
+      },
+      {
+        "slide_index": 6,
+        "title": "Common Pitfalls & How to Fix Them",
+        "segments": [
+          {
+            "id": "s7_seg1",
+            "slide_index": 6,
+            "segment_index": 0,
+            "cue": "dramatic",
+            "highlight_index": 0,
+            "board_caption": "Bad example selection",
+            "spoken_text": "Pitfall one: poor example selection. If you feed the model similar or overly narrow examples, it overfits and fails on edge cases. The fix is to choose diverse examples that vary in length, tone, and content, ensuring the model learns the broader pattern, like a director showing the actor both happy and sad scenes."
+          },
+          {
+            "id": "s7_seg2",
+            "slide_index": 6,
+            "segment_index": 1,
+            "cue": "dramatic",
+            "highlight_index": 1,
+            "board_caption": "Instruction conflict",
+            "spoken_text": "Pitfall two: instruction‑example conflict. When the written instruction says one thing but the examples demonstrate another, the model gets confused. Resolve this by making sure every example strictly follows the stated rules and removing any contradictory cases, just as a script supervisor ensures continuity."
+          },
+          {
+            "id": "s7_seg3",
+            "slide_index": 6,
+            "segment_index": 2,
+            "cue": "dramatic",
+            "highlight_index": 2,
+            "board_caption": "Token limit ignore",
+            "spoken_text": "Pitfall three: ignoring token limits. Packing too many examples pushes the user query out of the context window, causing truncation. Limit yourself to three to five high‑quality examples and truncate long ones if needed, similar to fitting all actors onto a limited stage without crowding."
+          }
+        ]
+      },
+      {
+        "slide_index": 7,
+        "title": "Key Takeaways & Next Steps",
+        "segments": [
+          {
+            "id": "s8_seg1",
+            "slide_index": 7,
+            "segment_index": 0,
+            "cue": "celebrating",
+            "highlight_index": 0,
+            "board_caption": "Zero‑shot speed",
+            "spoken_text": "Key takeaway one: zero‑shot leverages the model’s internal priors for speed and low cost, acting like an experienced star who can deliver a line without rehearsal, perfect for quick, low‑stakes tasks."
+          },
+          {
+            "id": "s8_seg2",
+            "slide_index": 7,
+            "segment_index": 1,
+            "cue": "celebrating",
+            "highlight_index": 1,
+            "board_caption": "Few‑shot precision",
+            "spoken_text": "Key takeaway two: few‑shot uses in‑context learning for precision and format control, akin to a rehearsed duet where every note is pre‑planned, ensuring the output matches exact specifications."
+          },
+          {
+            "id": "s8_seg3",
+            "slide_index": 7,
+            "segment_index": 2,
+            "cue": "thinking",
+            "highlight_index": 2,
+            "board_caption": "Example quality matters",
+            "spoken_text": "Key takeaway three: the quality and diversity of examples are critical for few‑shot success. Well‑chosen exemplars teach the model the full range of expected behavior, just as varied practice scenes prepare an actor for any role."
+          },
+          {
+            "id": "s8_seg4",
+            "slide_index": 7,
+            "segment_index": 3,
+            "cue": "thinking",
+            "highlight_index": 3,
+            "board_caption": "Watch token usage",
+            "spoken_text": "Key takeaway four: always monitor token usage to avoid overflowing the context window. Exceeding the limit cuts off your prompt or query, much like a camera running out of film before the climax."
+          }
+        ]
+      },
+      {
+        "slide_index": 8,
+        "title": "Quick Classroom Check-In",
+        "segments": [
+          {
+            "id": "s9_seg1",
+            "slide_index": 8,
+            "segment_index": 0,
+            "cue": "excited",
+            "highlight_index": 0,
+            "board_caption": "When to switch",
+            "spoken_text": "First check‑in question: when should you switch from zero‑shot to few‑shot? The answer is when the output format is inconsistent or the model misses nuanced details despite clear instructions, signaling that a few examples are needed to guide it."
+          },
+          {
+            "id": "s9_seg2",
+            "slide_index": 8,
+            "segment_index": 1,
+            "cue": "excited",
+            "highlight_index": 1,
+            "board_caption": "Risk of many examples",
+            "spoken_text": "Second check‑in question: what is the primary risk of using too many few‑shot examples? The main danger is exceeding the context window, which truncates the user’s actual query or instructions, leading to incomplete or malformed responses."
+          },
+          {
+            "id": "s9_seg3",
+            "slide_index": 8,
+            "segment_index": 2,
+            "cue": "welcoming",
+            "highlight_index": null,
+            "board_caption": "Ready for quiz",
+            "spoken_text": "Now that we’ve reviewed the concepts, you’re ready for the final quiz. Keep these analogies in mind, and you’ll be able to direct LLMs with the confidence of a Bollywood director commanding a blockbuster scene."
+          }
+        ]
+      }
+    ],
+    "segments": [
+      {
+        "id": "s1_seg1",
+        "slide_index": 0,
+        "segment_index": 0,
+        "cue": "welcoming",
+        "highlight_index": 0,
+        "board_caption": "AI needs a script",
+        "spoken_text": "Welcome, dear learners, to our Bollywood‑style showcase of prompting. Imagine the AI as a star on a silent film set—no dialogue, just a lone expression. In a zero‑shot scene we hand the model only a title card, expecting it to act on instinct. This is like asking the hero to deliver a punchline without a script, relying purely on his training. Today we will see how that silent monologue transforms into a full‑blown dialogue when we give the model a hint or a few rehearsed lines."
+      },
+      {
+        "id": "s1_seg2",
+        "slide_index": 0,
+        "segment_index": 1,
+        "cue": "explaining",
+        "highlight_index": 1,
+        "board_caption": "Hint vs full script",
+        "spoken_text": "Why does the AI need a script, or just a hint? Think of a director whispering a cue to the actor. A hint nudges the model toward the right genre, while a full script—few‑shot examples—shows exactly how the scene should unfold. The difference decides whether we get a generic response or a perfectly timed performance. As we move through the slides, you’ll learn when a simple cue suffices and when you must hand over the entire screenplay."
+      },
+      {
+        "id": "s2_seg1",
+        "slide_index": 1,
+        "segment_index": 0,
+        "cue": "welcoming",
+        "highlight_index": 0,
+        "board_caption": "Zero vs Few at a glance",
+        "spoken_text": "Our first learning objective is to contrast zero‑shot and few‑shot prompting side by side. Picture two dance numbers: one where the dancer improvises to a familiar beat, the other where she follows a choreographed routine. We will lay out a comparison table that makes the strengths and weaknesses of each approach crystal clear, so you can pick the right style for any AI task."
+      },
+      {
+        "id": "s2_seg2",
+        "slide_index": 1,
+        "segment_index": 1,
+        "cue": "explaining",
+        "highlight_index": 1,
+        "board_caption": "Craft zero‑shot prompts",
+        "spoken_text": "Next, we will master the art of crafting zero‑shot prompts. This is like giving the model a concise direction—‘Summarize this paragraph’—and trusting its internal priors to deliver. You will learn how to phrase instructions so the model’s instincts kick in, saving tokens and time while still achieving accurate results."
+      },
+      {
+        "id": "s2_seg3",
+        "slide_index": 1,
+        "segment_index": 2,
+        "cue": "pointing",
+        "highlight_index": 2,
+        "board_caption": "Design few‑shot examples",
+        "spoken_text": "Then we dive into building effective few‑shot prompts. Think of it as showing the actor a few rehearsal clips before the final take. Selecting the right examples, formatting them cleanly, and highlighting the desired tone are the keys to guiding the model’s in‑context learning, reducing ambiguity and boosting consistency."
+      },
+      {
+        "id": "s2_seg4",
+        "slide_index": 1,
+        "segment_index": 3,
+        "cue": "excited",
+        "highlight_index": 3,
+        "board_caption": "Avoid common traps",
+        "spoken_text": "Finally, we will identify common pitfalls and know when to switch strategies. Just as a director spots a misstep on set, you will learn to recognize over‑fitting examples, contradictory instructions, and token‑budget overruns, and how to correct them before the curtain falls."
+      },
+      {
+        "id": "s3_seg1",
+        "slide_index": 2,
+        "segment_index": 0,
+        "cue": "explaining",
+        "highlight_index": 0,
+        "board_caption": "Zero‑shot: Instinct",
+        "spoken_text": "Zero‑shot prompting is the instinctive hero of our story. The model relies entirely on its pre‑trained weights, so you give the task directly without any examples. It works best when the task is common and the model already has strong internal priors, much like a seasoned actor delivering a classic line without rehearsal."
+      },
+      {
+        "id": "s3_seg2",
+        "slide_index": 2,
+        "segment_index": 1,
+        "cue": "explaining",
+        "highlight_index": 1,
+        "board_caption": "Few‑shot: Rehearsal",
+        "spoken_text": "Few‑shot prompting is the rehearsal session before the big performance. By providing two to five input‑output pairs, you show the model the exact format, tone, or logic you expect. This in‑context learning acts like a choreographer guiding the dancer, reducing ambiguity and ensuring the output follows the pattern you demonstrated."
+      },
+      {
+        "id": "s3_seg3",
+        "slide_index": 2,
+        "segment_index": 2,
+        "cue": "explaining",
+        "highlight_index": 2,
+        "board_caption": "Context window limits",
+        "spoken_text": "The context window is the stage size. Every token you feed—whether instructions or examples—occupies space on the stage. Few‑shot examples consume tokens, leaving less room for the actual user query. Balancing the number of examples against the complexity of the new input is essential, just as a director must fit all actors onto a limited set."
+      },
+      {
+        "id": "s3_seg4",
+        "slide_index": 2,
+        "segment_index": 3,
+        "cue": "thinking",
+        "highlight_index": null,
+        "board_caption": "Manage attention",
+        "spoken_text": "Think of prompting as managing the model’s attention and prior knowledge through structured input. By aligning the script with the model’s memory limits, you ensure the star stays focused on the right role, delivering a performance that feels both natural and precisely directed."
+      },
+      {
+        "id": "s4_seg1",
+        "slide_index": 3,
+        "segment_index": 0,
+        "cue": "pointing",
+        "highlight_index": 0,
+        "board_caption": "Assess complexity",
+        "spoken_text": "Step one: assess task complexity. Ask yourself whether the job is a simple monologue—like ‘Summarize this article’—or a complex choreography, such as extracting a JSON with specific keys. This assessment tells you how much guidance the model will need before it can shine."
+      },
+      {
+        "id": "s4_seg2",
+        "slide_index": 3,
+        "segment_index": 1,
+        "cue": "pointing",
+        "highlight_index": 1,
+        "board_caption": "Pick strategy",
+        "spoken_text": "Step two: select the strategy. If the task is standard, zero‑shot often suffices. For niche formats or strict output requirements, switch to few‑shot. A practical rule of thumb: if the model fails zero‑shot twice, move to few‑shot immediately, just as a director would add a rehearsal after two missed takes."
+      },
+      {
+        "id": "s4_seg3",
+        "slide_index": 3,
+        "segment_index": 2,
+        "cue": "pointing",
+        "highlight_index": 2,
+        "board_caption": "Craft prompt",
+        "spoken_text": "Step three: craft the prompt. Write crystal‑clear instructions or curate diverse, high‑quality examples. For few‑shot, ensure the examples cover edge cases, vary in length, and illustrate the exact output format. This is like giving the actor a script that includes both dramatic and comic scenes, preparing them for any twist."
+      },
+      {
+        "id": "s4_seg4",
+        "slide_index": 3,
+        "segment_index": 3,
+        "cue": "dramatic",
+        "highlight_index": 3,
+        "board_caption": "Iterate & refine",
+        "spoken_text": "Step four: iterate and refine. Test the output, observe drifts, and adjust the prompt. Adding a negative example or tightening constraints can steer the model back on track, much like a director calls for a retake to capture the perfect expression."
+      },
+      {
+        "id": "s5_seg1",
+        "slide_index": 4,
+        "segment_index": 0,
+        "cue": "explaining",
+        "highlight_index": 0,
+        "board_caption": "Task description",
+        "spoken_text": "Our scenario is classifying customer support emails into Urgent, Standard, or Spam, and returning a JSON object. This mirrors a real‑world ticket routing system where downstream services expect a strict schema. The challenge is to make the model not only pick the right category but also format the answer exactly as JSON."
+      },
+      {
+        "id": "s5_seg2",
+        "slide_index": 4,
+        "segment_index": 1,
+        "cue": "explaining",
+        "highlight_index": 1,
+        "board_caption": "Zero‑shot attempt",
+        "spoken_text": "In a zero‑shot attempt we simply ask: ‘Classify this email: My server is down, need help now. Output JSON: {\"category\": \"...\"}’. The model may understand the urgency but often returns plain text or a malformed JSON, because it has to infer the structure without any example."
+      },
+      {
+        "id": "s5_seg3",
+        "slide_index": 4,
+        "segment_index": 2,
+        "cue": "explaining",
+        "highlight_index": 2,
+        "board_caption": "Few‑shot advantage",
+        "spoken_text": "With few‑shot we prepend three clear examples that map inputs to the desired JSON output. By showing the exact key‑value pair for each category, we anchor the format. The model now sees the pattern and is far more likely to emit a correctly structured JSON for the new email."
+      },
+      {
+        "id": "s5_seg4",
+        "slide_index": 4,
+        "segment_index": 3,
+        "cue": "celebrating",
+        "highlight_index": 3,
+        "board_caption": "Consistent JSON output",
+        "spoken_text": "The result is a consistent, correctly formatted JSON response that can be parsed without errors. This reduces downstream debugging time dramatically, just as a well‑rehearsed dance sequence eliminates the need for post‑production fixes."
+      },
+      {
+        "id": "s6_seg1",
+        "slide_index": 5,
+        "segment_index": 0,
+        "cue": "pointing",
+        "highlight_index": 0,
+        "board_caption": "Token cost trade",
+        "spoken_text": "Token cost is the budget of our production. Zero‑shot uses only instructions, keeping token usage low, while few‑shot adds examples, increasing the cost. Think of it as shooting a scene with minimal crew versus a full‑scale set with extras."
+      },
+      {
+        "id": "s6_seg2",
+        "slide_index": 5,
+        "segment_index": 1,
+        "cue": "pointing",
+        "highlight_index": 1,
+        "board_caption": "Consistency difference",
+        "spoken_text": "Consistency is the reliability of the performance. Zero‑shot can be variable because it depends on the model’s priors, whereas few‑shot offers high consistency by providing a concrete pattern, much like a choreographed routine that always looks the same."
+      },
+      {
+        "id": "s6_seg3",
+        "slide_index": 5,
+        "segment_index": 2,
+        "cue": "pointing",
+        "highlight_index": 2,
+        "board_caption": "Setup time",
+        "spoken_text": "Setup time reflects preparation effort. Zero‑shot requires a single line of instruction—minimal setup—while few‑shot demands curating and formatting examples, a moderate investment akin to rehearsing multiple takes."
+      },
+      {
+        "id": "s6_seg4",
+        "slide_index": 5,
+        "segment_index": 3,
+        "cue": "pointing",
+        "highlight_index": 3,
+        "board_caption": "Best use cases",
+        "spoken_text": "Best‑for scenarios guide your casting choices. Use zero‑shot for general Q&A or simple summaries, and few‑shot for structured data extraction, tone matching, or any task where format matters, just as you would cast a veteran actor for a nuanced role and a newcomer for a simple cameo."
+      },
+      {
+        "id": "s7_seg1",
+        "slide_index": 6,
+        "segment_index": 0,
+        "cue": "dramatic",
+        "highlight_index": 0,
+        "board_caption": "Bad example selection",
+        "spoken_text": "Pitfall one: poor example selection. If you feed the model similar or overly narrow examples, it overfits and fails on edge cases. The fix is to choose diverse examples that vary in length, tone, and content, ensuring the model learns the broader pattern, like a director showing the actor both happy and sad scenes."
+      },
+      {
+        "id": "s7_seg2",
+        "slide_index": 6,
+        "segment_index": 1,
+        "cue": "dramatic",
+        "highlight_index": 1,
+        "board_caption": "Instruction conflict",
+        "spoken_text": "Pitfall two: instruction‑example conflict. When the written instruction says one thing but the examples demonstrate another, the model gets confused. Resolve this by making sure every example strictly follows the stated rules and removing any contradictory cases, just as a script supervisor ensures continuity."
+      },
+      {
+        "id": "s7_seg3",
+        "slide_index": 6,
+        "segment_index": 2,
+        "cue": "dramatic",
+        "highlight_index": 2,
+        "board_caption": "Token limit ignore",
+        "spoken_text": "Pitfall three: ignoring token limits. Packing too many examples pushes the user query out of the context window, causing truncation. Limit yourself to three to five high‑quality examples and truncate long ones if needed, similar to fitting all actors onto a limited stage without crowding."
+      },
+      {
+        "id": "s8_seg1",
+        "slide_index": 7,
+        "segment_index": 0,
+        "cue": "celebrating",
+        "highlight_index": 0,
+        "board_caption": "Zero‑shot speed",
+        "spoken_text": "Key takeaway one: zero‑shot leverages the model’s internal priors for speed and low cost, acting like an experienced star who can deliver a line without rehearsal, perfect for quick, low‑stakes tasks."
+      },
+      {
+        "id": "s8_seg2",
+        "slide_index": 7,
+        "segment_index": 1,
+        "cue": "celebrating",
+        "highlight_index": 1,
+        "board_caption": "Few‑shot precision",
+        "spoken_text": "Key takeaway two: few‑shot uses in‑context learning for precision and format control, akin to a rehearsed duet where every note is pre‑planned, ensuring the output matches exact specifications."
+      },
+      {
+        "id": "s8_seg3",
+        "slide_index": 7,
+        "segment_index": 2,
+        "cue": "thinking",
+        "highlight_index": 2,
+        "board_caption": "Example quality matters",
+        "spoken_text": "Key takeaway three: the quality and diversity of examples are critical for few‑shot success. Well‑chosen exemplars teach the model the full range of expected behavior, just as varied practice scenes prepare an actor for any role."
+      },
+      {
+        "id": "s8_seg4",
+        "slide_index": 7,
+        "segment_index": 3,
+        "cue": "thinking",
+        "highlight_index": 3,
+        "board_caption": "Watch token usage",
+        "spoken_text": "Key takeaway four: always monitor token usage to avoid overflowing the context window. Exceeding the limit cuts off your prompt or query, much like a camera running out of film before the climax."
+      },
+      {
+        "id": "s9_seg1",
+        "slide_index": 8,
+        "segment_index": 0,
+        "cue": "excited",
+        "highlight_index": 0,
+        "board_caption": "When to switch",
+        "spoken_text": "First check‑in question: when should you switch from zero‑shot to few‑shot? The answer is when the output format is inconsistent or the model misses nuanced details despite clear instructions, signaling that a few examples are needed to guide it."
+      },
+      {
+        "id": "s9_seg2",
+        "slide_index": 8,
+        "segment_index": 1,
+        "cue": "excited",
+        "highlight_index": 1,
+        "board_caption": "Risk of many examples",
+        "spoken_text": "Second check‑in question: what is the primary risk of using too many few‑shot examples? The main danger is exceeding the context window, which truncates the user’s actual query or instructions, leading to incomplete or malformed responses."
+      },
+      {
+        "id": "s9_seg3",
+        "slide_index": 8,
+        "segment_index": 2,
+        "cue": "welcoming",
+        "highlight_index": null,
+        "board_caption": "Ready for quiz",
+        "spoken_text": "Now that we’ve reviewed the concepts, you’re ready for the final quiz. Keep these analogies in mind, and you’ll be able to direct LLMs with the confidence of a Bollywood director commanding a blockbuster scene."
+      }
+    ],
+    "total_words": 1465,
+    "estimated_minutes": 10
+  },
+  "quiz": [
+    {
+      "id": 1,
+      "question": "Which statement best describes the primary difference between zero‑shot and few‑shot prompting?",
+      "options": [
+        "Zero‑shot uses no examples, relying solely on the prompt text; few‑shot includes a few labeled examples.",
+        "Zero‑shot includes a few examples, while few‑shot relies only on the prompt.",
+        "Both use examples, but zero‑shot uses more examples.",
+        "Zero‑shot and few‑shot are identical except for the length of the prompt."
+      ],
+      "correct_index": 0,
+      "explanation": "Zero‑shot relies only on the prompt; few‑shot adds example pairs to provide context. The other options misstate the relationship."
+    },
+    {
+      "id": 2,
+      "question": "What is a key design principle for crafting an effective zero‑shot prompt?",
+      "options": [
+        "Include a long narrative to engage the model.",
+        "Use concise, explicit instructions and leverage the model’s prior knowledge.",
+        "Insert random unrelated facts to test robustness.",
+        "Provide multiple choice options within the prompt."
+      ],
+      "correct_index": 1,
+      "explanation": "Zero‑shot prompts should be clear and concise, tapping the model’s pre‑trained knowledge. Lengthy narratives or unrelated facts distract; multiple choice is not part of the prompt design."
+    },
+    {
+      "id": 3,
+      "question": "When building a few‑shot prompt, which of the following is most important?",
+      "options": [
+        "Choosing examples that are as diverse as possible, even if they are unrelated.",
+        "Using examples that are identical to the test case to avoid ambiguity.",
+        "Formatting each example with a clear input–output pair and separating them with a delimiter.",
+        "Including as many examples as possible, regardless of length."
+      ],
+      "correct_index": 2,
+      "explanation": "Effective few‑shot prompts use clear, well‑formatted input–output pairs and delimiters to signal structure. Diversity is helpful but not as critical as clarity; identical examples or excessive length can hurt."
+    },
+    {
+      "id": 4,
+      "question": "Which of the following is a common pitfall when using few‑shot prompting?",
+      "options": [
+        "Over‑fitting the model to the specific examples.",
+        "Providing too few tokens in the prompt.",
+        "Using a single example instead of multiple.",
+        "Avoiding any formatting in the prompt."
+      ],
+      "correct_index": 0,
+      "explanation": "Few‑shot prompts can over‑fit to the provided examples, limiting generalization. Token limits, single examples, and lack of formatting are less critical pitfalls."
+    },
+    {
+      "id": 5,
+      "question": "When should you consider switching from zero‑shot to few‑shot prompting?",
+      "options": [
+        "When the task is trivial and the model already performs well.",
+        "When the model’s zero‑shot performance is consistently below the desired threshold.",
+        "When you want to reduce the prompt length.",
+        "When the model refuses to answer any prompt."
+      ],
+      "correct_index": 1,
+      "explanation": "If zero‑shot results are unsatisfactory, adding examples (few‑shot) can improve performance. The other options do not justify a strategy change."
+    }
+  ],
+  "files": {
+    "pptx": "Lecture_Package.pptx",
+    "script": "Speaker_Script.txt",
+    "quiz": "Quiz.txt"
+  }
+}

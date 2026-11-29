@@ -1,0 +1,8 @@
+groq
+python-pptx
+requests
+python-dotenv
+fastapi
+uvicorn
+pydantic
+edge-tts

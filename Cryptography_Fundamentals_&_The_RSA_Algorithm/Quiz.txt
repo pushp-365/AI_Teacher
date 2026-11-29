@@ -1,0 +1,42 @@
+Quiz: Cryptography Fundamentals & The RSA Algorithm (Beginner)
+================================================================
+
+1. You need to encrypt a large file quickly and both parties already share a secret key. Which encryption type should you use?
+   A) Symmetric encryption
+   B) Asymmetric encryption
+   C) Both symmetric and asymmetric
+   D) No encryption needed
+   Correct Answer: A) Symmetric encryption
+   Explanation: Symmetric encryption is fast and suitable when a shared secret key exists; asymmetric is slower and used when no shared key.
+
+2. Which real‑world analogy best explains how a public‑key infrastructure works?
+   A) A safe deposit box that only the owner can open
+   B) A mailbox with a key that everyone shares
+   C) A sealed envelope that can be opened by anyone
+   D) A lockbox that can be opened with a public key but only the owner can unlock it
+   Correct Answer: D) A lockbox that can be opened with a public key but only the owner can unlock it
+   Explanation: A lockbox with a public key that anyone can lock but only the owner’s private key can unlock mirrors how PKI works.
+
+3. What mathematical problem is the security of RSA based on?
+   A) Prime factorization
+   B) Discrete logarithm
+   C) Elliptic curve multiplication
+   D) Modular exponentiation
+   Correct Answer: A) Prime factorization
+   Explanation: RSA’s difficulty relies on factoring the product of two large primes; the other options are used in different cryptosystems.
+
+4. During RSA key generation, which step involves selecting two large prime numbers?
+   A) Computing the modulus n
+   B) Choosing the public exponent e
+   C) Choosing primes p and q
+   D) Calculating the private exponent d
+   Correct Answer: C) Choosing primes p and q
+   Explanation: The primes p and q are chosen first; n is then computed as their product.
+
+5. Which statement best describes a limitation of RSA in modern security?
+   A) It cannot be used for digital signatures
+   B) It is vulnerable to quantum attacks
+   C) It requires a shared secret key
+   D) It cannot encrypt data larger than the modulus
+   Correct Answer: B) It is vulnerable to quantum attacks
+   Explanation: Shor’s algorithm on a quantum computer can factor large integers efficiently, breaking RSA; other options are not true limitations.

@@ -1,0 +1,42 @@
+Quiz: Reinforcement Learning: Teaching AI to Learn by Doing (Intermediate)
+================================================================
+
+1. Which component of an RL system is responsible for selecting actions based on the current state?
+   A) Agent
+   B) Environment
+   C) State
+   D) Reward
+   Correct Answer: A) Agent
+   Explanation: The agent decides which action to take; the environment, state, and reward are inputs or outputs, not decision makers.
+
+2. In a Markov Decision Process, which property guarantees that the future depends only on the present state and not on the sequence of events that preceded it?
+   A) Markov property
+   B) Stationarity
+   C) Determinism
+   D) Continuity
+   Correct Answer: A) Markov property
+   Explanation: The Markov property states that the next state and reward depend only on the current state and action, not on past history.
+
+3. Which reinforcement‑learning approach explicitly learns a model of state transitions and rewards before planning?
+   A) Model‑free
+   B) Model‑based
+   C) Both
+   D) Neither
+   Correct Answer: B) Model‑based
+   Explanation: Model‑based methods learn a transition/reward model to plan; model‑free methods learn value or policy directly.
+
+4. Which exploration strategy selects the best known action most of the time but chooses a random action with probability ε?
+   A) Epsilon‑greedy
+   B) Softmax
+   C) Upper Confidence Bound
+   D) Deterministic policy
+   Correct Answer: A) Epsilon‑greedy
+   Explanation: Epsilon‑greedy mixes exploitation of the best action with ε‑probability random exploration; the other methods use different criteria.
+
+5. Which of the following domains is least likely to benefit from reinforcement learning in its current form?
+   A) Game playing
+   B) Robotics
+   C) Autonomous driving
+   D) Traditional relational database query optimization
+   Correct Answer: D) Traditional relational database query optimization
+   Explanation: RL excels at sequential decision problems; database query optimization is typically solved with static algorithms, not sequential learning.

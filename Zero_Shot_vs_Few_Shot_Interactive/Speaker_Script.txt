@@ -1,0 +1,135 @@
+# Lecture Script: Zero-shot vs Few-shot Prompting: Mastering Context in AI
+Audience: Intermediate | Duration: 20 minutes | Style: Bollywood Cinematic Analogy
+========================================================================
+
+## Slide 1: Zero-shot vs Few-shot Prompting: Mastering Context in AI
+
+[WELCOMING] AI needs a script
+Welcome, dear learners, to our Bollywood‑style showcase of prompting. Imagine the AI as a star on a silent film set—no dialogue, just a lone expression. In a zero‑shot scene we hand the model only a title card, expecting it to act on instinct. This is like asking the hero to deliver a punchline without a script, relying purely on his training. Today we will see how that silent monologue transforms into a full‑blown dialogue when we give the model a hint or a few rehearsed lines.
+
+[EXPLAINING] Hint vs full script
+Why does the AI need a script, or just a hint? Think of a director whispering a cue to the actor. A hint nudges the model toward the right genre, while a full script—few‑shot examples—shows exactly how the scene should unfold. The difference decides whether we get a generic response or a perfectly timed performance. As we move through the slides, you’ll learn when a simple cue suffices and when you must hand over the entire screenplay.
+
+------------------------------------------------------------------------
+
+## Slide 2: What You Will Master Today
+
+[WELCOMING] Zero vs Few at a glance
+Our first learning objective is to contrast zero‑shot and few‑shot prompting side by side. Picture two dance numbers: one where the dancer improvises to a familiar beat, the other where she follows a choreographed routine. We will lay out a comparison table that makes the strengths and weaknesses of each approach crystal clear, so you can pick the right style for any AI task.
+
+[EXPLAINING] Craft zero‑shot prompts
+Next, we will master the art of crafting zero‑shot prompts. This is like giving the model a concise direction—‘Summarize this paragraph’—and trusting its internal priors to deliver. You will learn how to phrase instructions so the model’s instincts kick in, saving tokens and time while still achieving accurate results.
+
+[POINTING] Design few‑shot examples
+Then we dive into building effective few‑shot prompts. Think of it as showing the actor a few rehearsal clips before the final take. Selecting the right examples, formatting them cleanly, and highlighting the desired tone are the keys to guiding the model’s in‑context learning, reducing ambiguity and boosting consistency.
+
+[EXCITED] Avoid common traps
+Finally, we will identify common pitfalls and know when to switch strategies. Just as a director spots a misstep on set, you will learn to recognize over‑fitting examples, contradictory instructions, and token‑budget overruns, and how to correct them before the curtain falls.
+
+------------------------------------------------------------------------
+
+## Slide 3: Core Foundations & Mental Model
+
+[EXPLAINING] Zero‑shot: Instinct
+Zero‑shot prompting is the instinctive hero of our story. The model relies entirely on its pre‑trained weights, so you give the task directly without any examples. It works best when the task is common and the model already has strong internal priors, much like a seasoned actor delivering a classic line without rehearsal.
+
+[EXPLAINING] Few‑shot: Rehearsal
+Few‑shot prompting is the rehearsal session before the big performance. By providing two to five input‑output pairs, you show the model the exact format, tone, or logic you expect. This in‑context learning acts like a choreographer guiding the dancer, reducing ambiguity and ensuring the output follows the pattern you demonstrated.
+
+[EXPLAINING] Context window limits
+The context window is the stage size. Every token you feed—whether instructions or examples—occupies space on the stage. Few‑shot examples consume tokens, leaving less room for the actual user query. Balancing the number of examples against the complexity of the new input is essential, just as a director must fit all actors onto a limited set.
+
+[THINKING] Manage attention
+Think of prompting as managing the model’s attention and prior knowledge through structured input. By aligning the script with the model’s memory limits, you ensure the star stays focused on the right role, delivering a performance that feels both natural and precisely directed.
+
+------------------------------------------------------------------------
+
+## Slide 4: How It Works Step-by-Step
+
+[POINTING] Assess complexity
+Step one: assess task complexity. Ask yourself whether the job is a simple monologue—like ‘Summarize this article’—or a complex choreography, such as extracting a JSON with specific keys. This assessment tells you how much guidance the model will need before it can shine.
+
+[POINTING] Pick strategy
+Step two: select the strategy. If the task is standard, zero‑shot often suffices. For niche formats or strict output requirements, switch to few‑shot. A practical rule of thumb: if the model fails zero‑shot twice, move to few‑shot immediately, just as a director would add a rehearsal after two missed takes.
+
+[POINTING] Craft prompt
+Step three: craft the prompt. Write crystal‑clear instructions or curate diverse, high‑quality examples. For few‑shot, ensure the examples cover edge cases, vary in length, and illustrate the exact output format. This is like giving the actor a script that includes both dramatic and comic scenes, preparing them for any twist.
+
+[DRAMATIC] Iterate & refine
+Step four: iterate and refine. Test the output, observe drifts, and adjust the prompt. Adding a negative example or tightening constraints can steer the model back on track, much like a director calls for a retake to capture the perfect expression.
+
+------------------------------------------------------------------------
+
+## Slide 5: Worked Example in Action
+
+[EXPLAINING] Task description
+Our scenario is classifying customer support emails into Urgent, Standard, or Spam, and returning a JSON object. This mirrors a real‑world ticket routing system where downstream services expect a strict schema. The challenge is to make the model not only pick the right category but also format the answer exactly as JSON.
+
+[EXPLAINING] Zero‑shot attempt
+In a zero‑shot attempt we simply ask: ‘Classify this email: My server is down, need help now. Output JSON: {"category": "..."}’. The model may understand the urgency but often returns plain text or a malformed JSON, because it has to infer the structure without any example.
+
+[EXPLAINING] Few‑shot advantage
+With few‑shot we prepend three clear examples that map inputs to the desired JSON output. By showing the exact key‑value pair for each category, we anchor the format. The model now sees the pattern and is far more likely to emit a correctly structured JSON for the new email.
+
+[CELEBRATING] Consistent JSON output
+The result is a consistent, correctly formatted JSON response that can be parsed without errors. This reduces downstream debugging time dramatically, just as a well‑rehearsed dance sequence eliminates the need for post‑production fixes.
+
+------------------------------------------------------------------------
+
+## Slide 6: Side-by-Side Comparison & Trade-Offs
+
+[POINTING] Token cost trade
+Token cost is the budget of our production. Zero‑shot uses only instructions, keeping token usage low, while few‑shot adds examples, increasing the cost. Think of it as shooting a scene with minimal crew versus a full‑scale set with extras.
+
+[POINTING] Consistency difference
+Consistency is the reliability of the performance. Zero‑shot can be variable because it depends on the model’s priors, whereas few‑shot offers high consistency by providing a concrete pattern, much like a choreographed routine that always looks the same.
+
+[POINTING] Setup time
+Setup time reflects preparation effort. Zero‑shot requires a single line of instruction—minimal setup—while few‑shot demands curating and formatting examples, a moderate investment akin to rehearsing multiple takes.
+
+[POINTING] Best use cases
+Best‑for scenarios guide your casting choices. Use zero‑shot for general Q&A or simple summaries, and few‑shot for structured data extraction, tone matching, or any task where format matters, just as you would cast a veteran actor for a nuanced role and a newcomer for a simple cameo.
+
+------------------------------------------------------------------------
+
+## Slide 7: Common Pitfalls & How to Fix Them
+
+[DRAMATIC] Bad example selection
+Pitfall one: poor example selection. If you feed the model similar or overly narrow examples, it overfits and fails on edge cases. The fix is to choose diverse examples that vary in length, tone, and content, ensuring the model learns the broader pattern, like a director showing the actor both happy and sad scenes.
+
+[DRAMATIC] Instruction conflict
+Pitfall two: instruction‑example conflict. When the written instruction says one thing but the examples demonstrate another, the model gets confused. Resolve this by making sure every example strictly follows the stated rules and removing any contradictory cases, just as a script supervisor ensures continuity.
+
+[DRAMATIC] Token limit ignore
+Pitfall three: ignoring token limits. Packing too many examples pushes the user query out of the context window, causing truncation. Limit yourself to three to five high‑quality examples and truncate long ones if needed, similar to fitting all actors onto a limited stage without crowding.
+
+------------------------------------------------------------------------
+
+## Slide 8: Key Takeaways & Next Steps
+
+[CELEBRATING] Zero‑shot speed
+Key takeaway one: zero‑shot leverages the model’s internal priors for speed and low cost, acting like an experienced star who can deliver a line without rehearsal, perfect for quick, low‑stakes tasks.
+
+[CELEBRATING] Few‑shot precision
+Key takeaway two: few‑shot uses in‑context learning for precision and format control, akin to a rehearsed duet where every note is pre‑planned, ensuring the output matches exact specifications.
+
+[THINKING] Example quality matters
+Key takeaway three: the quality and diversity of examples are critical for few‑shot success. Well‑chosen exemplars teach the model the full range of expected behavior, just as varied practice scenes prepare an actor for any role.
+
+[THINKING] Watch token usage
+Key takeaway four: always monitor token usage to avoid overflowing the context window. Exceeding the limit cuts off your prompt or query, much like a camera running out of film before the climax.
+
+------------------------------------------------------------------------
+
+## Slide 9: Quick Classroom Check-In
+
+[EXCITED] When to switch
+First check‑in question: when should you switch from zero‑shot to few‑shot? The answer is when the output format is inconsistent or the model misses nuanced details despite clear instructions, signaling that a few examples are needed to guide it.
+
+[EXCITED] Risk of many examples
+Second check‑in question: what is the primary risk of using too many few‑shot examples? The main danger is exceeding the context window, which truncates the user’s actual query or instructions, leading to incomplete or malformed responses.
+
+[WELCOMING] Ready for quiz
+Now that we’ve reviewed the concepts, you’re ready for the final quiz. Keep these analogies in mind, and you’ll be able to direct LLMs with the confidence of a Bollywood director commanding a blockbuster scene.
+
+------------------------------------------------------------------------
