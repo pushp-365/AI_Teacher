@@ -1,2 +1,18 @@
+
+[project]
+name = "ai-teacher-studio"
+version = "1.0.0"
+requires-python = ">=3.12"
+dependencies = [
+    "groq",
+    "python-pptx",
+    "requests",
+    "python-dotenv",
+    "fastapi",
+    "uvicorn",
+    "pydantic",
+    "edge-tts"
+]
+
 [tool.vercel]
 entrypoint = "server:app"
